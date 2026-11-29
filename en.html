@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f1e9">
+<title>WIEDER ICH – You are more than your case file</title>
+<link rel="alternate" hreflang="de" href="https://wieterich.github.io/">
+<link rel="alternate" hreflang="en" href="https://wieterich.github.io/en.html">
+<style>
+:root{--paper:#f5f1e9;--card:#fffdf8;--ink:#26332f;--muted:#66716b;--green:#31594c;--sage:#e3ebe3;--clay:#eadbd0;--line:#dcded5;--gold:#b78b52}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:18px max(22px,calc((100% - 1060px)/2));display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:16px}
+.brand{font-weight:800;letter-spacing:.16em;color:var(--green);font-size:1.05rem}.tag{font-size:.82rem;color:var(--muted)}
+nav{position:sticky;top:0;z-index:5;background:rgba(245,241,233,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:9px max(12px,calc((100% - 1240px)/2))}
+nav a{white-space:nowrap;text-decoration:none;color:var(--muted);padding:8px 10px;border-radius:99px;font-size:.88rem}nav a:hover,nav a:focus{background:var(--sage);color:var(--ink)}
+.quick-exit{margin-left:auto;flex-shrink:0;background:var(--clay);color:var(--ink);font-weight:600;border:1px solid #d5c3b5}
+.nav-links{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:thin}
+.quick-exit:hover{background:#dfcbbd}
+main{max-width:900px;margin:auto;padding:28px 20px 80px}
+.hero{padding:54px 0 40px;max-width:760px}
+h1{font:500 clamp(2.4rem,7vw,4.5rem)/1.06 Georgia,serif;letter-spacing:-.04em;margin:15px 0 22px}h2{font:500 clamp(1.8rem,4vw,2.6rem)/1.15 Georgia,serif;letter-spacing:-.025em;margin:0 0 16px}h3{font-size:1.1rem;margin:0 0 10px}p{margin:0 0 14px}.lead{font-size:1.16rem;max-width:680px;color:#43514b}.small{font-size:.9rem;color:var(--muted)}
+section{padding:44px 0;border-top:1px solid var(--line);scroll-margin-top:72px}.section-intro{max-width:700px;margin-bottom:24px}
+.eyebrow{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--green);font-weight:700;margin-bottom:6px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin:18px 0}.panel.green{background:var(--sage);border-color:#d3dfd4}.panel.clay{background:#f1e7df;border-color:#e7d8cc}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;width:100%;font:inherit;color:inherit;cursor:pointer;transition:border-color .2s, background .2s, transform .1s}
+.tile:hover{border-color:var(--green);background:#f3f7f3}
+.tile p{font-size:.95rem;color:#3d4a44;margin:0;line-height:1.6}
+.tile-header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px;width:100%}
+.pill{display:inline-block;background:var(--sage);color:var(--green);border-radius:99px;padding:4px 10px;font-size:.76rem;font-weight:700}
+.explore-hint{font-size:.78rem;color:var(--green);font-weight:600;margin-top:12px;display:inline-block}
+
+/* Modal Overlay */
+.modal-overlay{position:fixed;inset:0;background:rgba(38,51,47,0.5);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:100;opacity:0;pointer-events:none;transition:opacity .25s ease}
+.modal-overlay.open{opacity:1;pointer-events:auto}
+.modal-content{background:var(--card);border:1px solid var(--line);border-radius:20px;max-width:720px;width:100%;max-height:85vh;overflow-y:auto;padding:32px;box-shadow:0 20px 40px rgba(0,0,0,0.12);transform:translateY(10px);transition:transform .25s ease}
+.modal-overlay.open .modal-content{transform:translateY(0)}
+.modal-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.modal-header h2{margin:0;font-size:1.6rem}
+.close-btn{background:var(--sage);border:0;color:var(--green);font-weight:700;border-radius:99px;padding:8px 16px;font-size:.85rem;cursor:pointer}
+.close-btn:hover{background:#d3dfd4}
+.modal-body p{margin-bottom:16px;line-height:1.7;color:#3d4a44}
+.modal-body h4{color:var(--green);margin:24px 0 8px;font-size:1.1rem}
+
+button{font:inherit;cursor:pointer}
+textarea{font:inherit;width:100%;border:1px solid #cbd2c9;border-radius:12px;background:#fffefa;padding:15px;color:var(--ink);min-height:140px;resize:vertical;line-height:1.6}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.btn{border:0;border-radius:99px;padding:11px 18px;background:var(--green);color:white;font-size:.94rem}.btn.secondary{background:transparent;color:var(--green);border:1px solid var(--green)}
+details{border-top:1px solid var(--line);padding:16px 0;scroll-margin-top:72px}summary{cursor:pointer;font-weight:650;color:var(--green)}
+footer{border-top:1px solid var(--line);padding:28px 20px;color:var(--muted);font-size:.86rem;text-align:center}
+@media(max-width:680px){header{align-items:flex-start;flex-direction:column;gap:4px}.grid{grid-template-columns:1fr}.hero{padding-top:38px}.panel{padding:18px}.modal-content{padding:20px}}
+.lang-switch{font-size:.85rem;color:var(--muted);white-space:nowrap}.lang-switch a{color:var(--green);text-decoration:none;font-weight:600;padding:4px 6px;border-radius:8px}.lang-switch a[aria-current]{background:var(--sage)}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="brand">WIEDER ICH</div>
+    <div class="tag">An inquiry into what bureaucracy and scarcity do to a person</div>
+  </div>
+  <div class="lang-switch" aria-label="Language"><a href="index.html" lang="de" hreflang="de">DE</a> | <a href="en.html" aria-current="true">EN</a></div>
+</header>
+
+<nav aria-label="Main navigation">
+  <div class="nav-links">
+  <a href="#start">Start</a>
+  <a href="#mechanisms">Mechanisms of the System</a>
+  <a href="#traps">System Traps &amp; Double Binds</a>
+  <a href="#space">Quiet Space</a>
+  <a href="#books">Reading Companions</a>
+  <a href="#support">Independent Help</a>
+  <a href="#trust">Privacy &amp; Research</a>
+  </div>
+  <a href="https://www.wetter.com" class="quick-exit" title="Leave immediately" onclick="window.location.replace(this.href); return false;">Quick exit</a>
+</nav>
+
+<main>
+  <div class="hero" id="start">
+    <h1>You are more than your case file.</h1>
+    <p class="lead">Long-term unemployment and bureaucratic dependency are not merely administrative hurdles. They change how you think about yourself, how your nervous system reacts to everyday life, and how much room is left to simply be a human being.</p>
+    <p>WIEDER ICH is a quiet, independent digital refuge. There are no motivational speeches here, no performance ratings, no to-do lists and no connection whatsoever to any government authority.</p>
+  </div>
+
+  <section id="mechanisms">
+    <div class="section-intro">
+      <div class="eyebrow">Direct explanations &amp; evidence</div>
+      <h2>Mechanisms of the System</h2>
+      <p>You already know how these experiences feel. Below you will find a direct look at the psychological, sociological and economic mechanisms behind them. Click any card to read an in-depth, research-based essay on that experience.</p>
+    </div>
+
+    <div class="grid">
+      <button class="tile" onclick="openModal('essay-1')">
+        <div>
+          <div class="tile-header"><span class="pill">Recognition</span></div>
+          <h3>1. Being treated as a case number</h3>
+          <p>When an institution persistently interacts with you as an administrative object rather than as a person, a documented state of social alienation develops. Withdrawing emotionally over time is not apathy – it is the way the mind protects itself when basic human recognition is missing.</p>
+        </div>
+        <span class="explore-hint">Read research essay &rarr;</span>
+      </button>
+
+      <button class="tile" onclick="openModal('essay-2')">
+        <div>
+          <div class="tile-header"><span class="pill">Social norms</span></div>
+          <h3>2. “So, what do you do for a living?”</h3>
+          <p>Not having a standard answer ready triggers an immediate social threat response. The discomfort stems from the unspoken cultural rule that equates a job title with a person’s right to take up space.</p>
+        </div>
+        <span class="explore-hint">Read research essay &rarr;</span>
+      </button>
+
+      <button class="tile" onclick="openModal('essay-3')">
+        <div>
+          <div class="tile-header"><span class="pill">Nervous system</span></div>
+          <h3>3. Not being able to open the mail</h3>
+          <p>In stress psychology, an unpredictable threat that cannot easily be controlled conditions the nervous system to react before you even know what is in the envelope. Putting the letter aside is an avoidance reflex – the nervous system temporarily blocks an expected overload when mental reserves are already exhausted.</p>
+        </div>
+        <span class="explore-hint">Read research essay &rarr;</span>
+      </button>
+
+      <button class="tile" onclick="openModal('essay-4')">
+        <div>
+          <div class="tile-header"><span class="pill">Scarcity maths</span></div>
+          <h3>4. Work and money – a difficult calculation</h3>
+          <p>Behavioural research on scarcity shows that constantly calculating the tightest margins consumes enormous amounts of cognitive bandwidth. When the calculation barely changes your actual standard of living – or threatens to destabilise what little security you have – hesitation is not a lack of drive but a rational response to a high-risk equation.</p>
+        </div>
+        <span class="explore-hint">Read research essay &rarr;</span>
+      </button>
+
+      <button class="tile" onclick="openModal('essay-5')">
+        <div>
+          <div class="tile-header"><span class="pill">Self-efficacy</span></div>
+          <h3>5. Years of applications and rejections</h3>
+          <p>When sustained effort persistently brings no predictable result, psychology calls the outcome learned helplessness – a state in which the brain turns motivation down to save energy from futile effort. Eventually, external rejection is internalised and undermines the basic sense of self-efficacy.</p>
+        </div>
+        <span class="explore-hint">Read research essay &rarr;</span>
+      </button>
+
+      <button class="tile" onclick="openModal('essay-6')">
+        <div>
+          <div class="tile-header"><span class="pill">Stigma &amp; isolation</span></div>
+          <h3>6. Isolation</h3>
+          <p>Long-term unemployment imperceptibly narrows a person’s social world – both because taking part costs money and because our culture strongly stigmatises unemployment. Sociologists observe that stigmatised experiences often lead to self-isolation: people withdraw to avoid unsolicited advice, subtle comparisons or constant explanations.</p>
+        </div>
+        <span class="explore-hint">Read research essay &rarr;</span>
+      </button>
+
+      <button class="tile" onclick="openModal('essay-7')">
+        <div>
+          <div class="tile-header"><span class="pill">Cognitive load</span></div>
+          <h3>7. When the Jobcenter governs your whole life</h3>
+          <p>Research on cognitive load shows: when survival and compliance occupy the front of the mind every single day, the brain’s capacity for curiosity, creativity or long-term thinking is crowded out. Living in constant administrative alert leaves hardly any bandwidth for anything outside the system.</p>
+        </div>
+        <span class="explore-hint">Read research essay &rarr;</span>
+      </button>
+
+      <button class="tile" onclick="openModal('essay-8')">
+        <div>
+          <div class="tile-header"><span class="pill">Security &amp; economics</span></div>
+          <h3>8. The low-wage trap (working for a few euros)</h3>
+          <p>When poorly paid jobs offer little or no financial advantage over basic income support, people face a harsh economic dilemma: wearing themselves out in exhausting work for a vanishingly small net gain, or preserving their own time while remaining just as financially precarious. This conflict is a rational economic calculation, not a lack of diligence.</p>
+        </div>
+        <span class="explore-hint">Read research essay &rarr;</span>
+      </button>
+
+      <button class="tile" style="grid-column: 1 / -1;" onclick="openModal('essay-9')">
+        <div>
+          <div class="tile-header"><span class="pill">Zero-buffer reality</span></div>
+          <h3>9. The high-wire reality (zero margin for error)</h3>
+          <p>For people with financial reserves or safety nets, a mistake, a missed deadline or a failed job interview is an inconvenience – a temporary bump in the road. In a system of precarity, however, the financial and administrative penalties are asymmetric: a single misstep can immediately trigger an existential crisis. Scarcity research shows that a life without a safety net forces chronic hypervigilance, because every routine decision carries maximum risk.</p>
+        </div>
+        <span class="explore-hint">Read research essay &rarr;</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Modals for Essays & Traps -->
+  <div id="modal-overlay" class="modal-overlay" onclick="handleOutsideClick(event)">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 id="modal-title">Title</h2>
+        <button class="close-btn" onclick="closeModal()">Close &times;</button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- Dynamic content -->
+      </div>
+    </div>
+  </div>
+
+  <section id="traps">
+    <div class="section-intro">
+      <div class="eyebrow">Decoding the system</div>
+      <h2>System Traps &amp; Double Binds</h2>
+      <p>If you have ever felt that the rules deliberately contradict each other, or that you are set up to fail whatever you do, you are not imagining it. Here is a look at the structural traps in the system – and how to navigate them. Click a trap to read the psychological analysis and a concrete strategy for action.</p>
+      <p class="small"><em>General information, not legal advice for individual cases. Legal status: 1 July 2026.</em></p>
+    </div>
+
+    <div class="grid">
+      <button class="tile" onclick="openModal('trap-1')">
+        <div>
+          <div class="tile-header"><span class="pill">EKS trap</span></div>
+          <h3>1. The EKS trap (income estimates)</h3>
+          <p>You have to estimate freelance income 6 months in advance. Estimate too high and the money does not cover the rent; estimate too low and immediate repayment demands and debt follow.</p>
+        </div>
+        <span class="explore-hint">Read decoding strategy &rarr;</span>
+      </button>
+
+      <button class="tile" onclick="openModal('trap-2')">
+        <div>
+          <div class="tile-header"><span class="pill">VM trap</span></div>
+          <h3>2. The placement budget trap (Vermittlungsbudget, VM)</h3>
+          <p>You must actively apply for jobs, but all travel or application costs must be approved before you spend the money – a vicious circle when interviews come at short notice.</p>
+        </div>
+        <span class="explore-hint">Read decoding strategy &rarr;</span>
+      </button>
+
+      <button class="tile" onclick="openModal('trap-3')">
+        <div>
+          <div class="tile-header"><span class="pill">Double bind</span></div>
+          <h3>3. The health vs. availability trap</h3>
+          <p>Declaring full capacity to work pushes you into unsuitable jobs; naming health limitations triggers lengthy assessments and bureaucratic limbo.</p>
+        </div>
+        <span class="explore-hint">Read decoding strategy &rarr;</span>
+      </button>
+
+      <button class="tile" onclick="openModal('trap-4')">
+        <div>
+          <div class="tile-header"><span class="pill">Double bind</span></div>
+          <h3>4. The cooperation vs. autonomy trap</h3>
+          <p>Demands absolute compliance with every requirement. Following arbitrary measures drains cognitive energy, while resistance brings immediate sanctions.</p>
+        </div>
+        <span class="explore-hint">Read decoding strategy &rarr;</span>
+      </button>
+
+      <button class="tile" onclick="openModal('trap-5')">
+        <div>
+          <div class="tile-header"><span class="pill">OAW trap</span></div>
+          <h3>5. The local absence trap (Ortsabwesenheit, OAW)</h3>
+          <p>Travel or family visits require prior approval. Leaving without permission risks immediate loss of benefits and repayment demands.</p>
+        </div>
+        <span class="explore-hint">Read decoding strategy &rarr;</span>
+      </button>
+
+      <button class="tile" onclick="openModal('trap-6')">
+        <div>
+          <div class="tile-header"><span class="pill">Sanction spiral</span></div>
+          <h3>6. The sanction spiral &amp; objection trap</h3>
+          <p>An objection does not automatically suspend benefit cuts – which forces people to give in out of acute financial hardship.</p>
+        </div>
+        <span class="explore-hint">Read decoding strategy &rarr;</span>
+      </button>
+
+      <button class="tile" onclick="openModal('trap-7')">
+        <div>
+          <div class="tile-header"><span class="pill">Household</span></div>
+          <h3>7. The joint household trap (Bedarfsgemeinschaft)</h3>
+          <p>If you live with a partner, a joint household (Bedarfsgemeinschaft) can quickly be assumed – with disclosure of someone else’s finances. A plain flat-share is not a Bedarfsgemeinschaft.</p>
+        </div>
+        <span class="explore-hint">Read decoding strategy &rarr;</span>
+      </button>
+
+      <button class="tile" onclick="openModal('trap-8')">
+        <div>
+          <div class="tile-header"><span class="pill">Means test</span></div>
+          <h3>8. The protected assets &amp; disclosure trap (Schonvermögen)</h3>
+          <p>Proving that modest savings are below the allowances requires complete historical bank statements under general suspicion.</p>
+        </div>
+        <span class="explore-hint">Read decoding strategy &rarr;</span>
+      </button>
+    </div>
+  </section>
+
+  <section id="space">
+    <div class="section-intro">
+      <div class="eyebrow">Completely voluntary</div>
+      <h2>A quiet space for your notes</h2>
+      <p>Sometimes it helps simply to write things down to get them off your chest.</p>
+    </div>
+
+    <div class="panel">
+      <label for="thought" class="small">Your thoughts (stay on your device)</label>
+      <textarea id="thought" placeholder="Write down whatever is on your mind, or simply leave this field completely empty..."></textarea>
+      <div class="actions">
+        <button class="btn" id="saveTxt">Save thoughts as a .txt file on my device</button>
+        <button class="btn secondary" id="clearAll">Delete everything</button>
+      </div>
+      <p class="small" style="margin-top:12px">Clicking “Save” creates a text file directly on your device so that you can keep your notes. You can permanently delete everything at any time.</p>
+    </div>
+
+    <div class="panel green" style="margin-top:24px;">
+      <h3 style="margin-top:0;color:var(--green)">Privacy by Design</h3>
+      <p style="margin-bottom:0">No authority sees this. What you type on this page is not sent to a server and is not stored by this page. There is no database and no tracking. When the page is accessed, the hosting provider GitHub processes technically necessary connection data (see the <a href="index.html#datenschutz" lang="de" hreflang="de" style="color:var(--green)">privacy policy</a>, in German). If you feel safer with a sheet of paper and a pen – or would rather keep your thoughts entirely to yourself without writing a word – that is just as welcome.</p>
+    </div>
+  </section>
+
+  <section id="books">
+    <div class="section-intro">
+      <div class="eyebrow">Optional companions</div>
+      <h2>Books that strengthen without lecturing</h2>
+      <p>No homework and no self-help checklists – but thoughtful books that shed honest light on scarcity, bureaucracy, exhaustion and human dignity.</p>
+    </div>
+    <div class="grid">
+      <div class="tile" style="cursor:default">
+        <div>
+          <h3><em>Marienthal: The Sociography of an Unemployed Community</em> (1933)</h3>
+          <p>Marie Jahoda, Paul Lazarsfeld &amp; Hans Zeisel – The foundational, deeply human study showing how long-term unemployment shrinks the sense of time and energy as a universal human reaction – not as a personal flaw.</p>
+        </div>
+      </div>
+      <div class="tile" style="cursor:default">
+        <div>
+          <h3><em>Scarcity: Why Having Too Little Means So Much</em></h3>
+          <p>Sendhil Mullainathan &amp; Eldar Shafir – Explains vividly how financial and administrative scarcity consumes cognitive bandwidth and leaves hardly any mental room for long-term planning.</p>
+        </div>
+      </div>
+      <div class="tile" style="cursor:default">
+        <div>
+          <h3><em>The Utopia of Rules</em></h3>
+          <p>David Graeber – Examines the quiet exhaustion and absurdity of a life inside rigid, impersonal bureaucratic structures.</p>
+        </div>
+      </div>
+      <div class="tile" style="cursor:default">
+        <div>
+          <h3><em>When Things Fall Apart</em></h3>
+          <p>Pema Chödrön – A grounded, unobtrusive companion for moments when life feels completely uncertain and bottomless.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="support">
+    <div class="section-intro">
+      <div class="eyebrow">Independent support networks</div>
+      <h2>Where to find empathetic, non-punitive help</h2>
+      <p>You do not have to fight your way through the system alone. Below you will find trustworthy, independent organisations, advice networks and legal aid initiatives that operate outside the state Jobcenters and put your rights and dignity at the centre.</p>
+    </div>
+
+    <div class="grid">
+      <div class="tile" style="cursor:default">
+        <div>
+          <h3>Tacheles e.V.</h3>
+          <p>One of the best-known independent advocacy organisations for social law in Germany. Offers extensive online databases, case-law overviews and guides for people receiving SGB II benefits (Grundsicherungsgeld, formerly Bürgergeld).</p>
+          <p><a href="https://tacheles-sozialhilfe.org/" style="color:var(--green)">tacheles-sozialhilfe.org</a></p>
+        </div>
+      </div>
+
+      <div class="tile" style="cursor:default">
+        <div>
+          <h3>Local unemployed people’s initiatives</h3>
+          <p>Solidarity-based self-help groups in many German cities that offer free advice and accompany people to Jobcenter appointments (<em>Beistand under § 13 SGB X</em>).</p>
+        </div>
+      </div>
+
+      <div class="tile" style="cursor:default">
+        <div>
+          <h3>Debt and insolvency advice</h3>
+          <p>Free, confidential debt advice from non-profit providers (such as Caritas, Diakonie, AWO) that helps you deal with financial pressure without prejudice.</p>
+        </div>
+      </div>
+
+      <div class="tile" style="cursor:default">
+        <div>
+          <h3>Social advice &amp; welfare associations</h3>
+          <p>Independent advice centres run by charitable associations that offer confidential support on social law questions about housing, benefits and official decisions (Bescheide).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="trust">
+    <div class="section-intro">
+      <div class="eyebrow">Transparency &amp; grounding</div>
+      <h2>Research &amp; evidence-based context</h2>
+    </div>
+
+    <div class="panel clay">
+      <h3>Technical proof of privacy</h3>
+      <p>This site is a static, client-side HTML document with no backend server, no database, no cookies and no tracking scripts. You can check this yourself in any browser by opening the developer tools (<code>F12</code> &rarr; “Network” tab) and observing that zero data packets leave your device while you read or type.</p>
+    </div>
+
+    <details open>
+      <summary>Scientific &amp; empirical references (extended overview)</summary>
+      <div style="padding-top:14px;color:#43514b;font-size:.94rem">
+        <p><strong>Administrative burden (administrative burdens &amp; non-take-up):</strong> Pamela Herd &amp; Donald P. Moynihan, <em>Administrative Burden: Policymaking by Other Means</em> (2018) – systematises learning costs, compliance costs and psychological costs (stigma, loss of autonomy, chronic stress) at the interface between citizens and the welfare state.</p>
+        <p><strong>Bureaucracy, street-level bureaucracy &amp; alienation:</strong> Max Weber, <em>Economy and Society</em> (1922) on bureaucratic rationalisation and depersonalisation; Michael Lipsky, <em>Street-Level Bureaucracy</em> (1980) on discretion, standardisation and structural friction in everyday administration; David Graeber, <em>The Utopia of Rules</em> (2015) on the asymmetric power of rigid rulebooks to interpret and define.</p>
+        <p><strong>Employment norms, latent functions &amp; social stigma:</strong> Marie Jahoda, Paul Lazarsfeld &amp; Hans Zeisel, <em>Marienthal: The Sociography of an Unemployed Community</em> (1933), and Jahoda’s model of the five latent functions of employment (time structure, social contact, collective purpose, status/identity, regular activity); Erving Goffman, <em>Stigma</em> (1963) on social identity threat, information control and withdrawal; Robert Walker et al., <em>The Shame of Poverty</em> (2013) on the global link between poverty and social shaming.</p>
+        <p><strong>Scarcity, cognitive bandwidth &amp; risk asymmetry:</strong> Sendhil Mullainathan &amp; Eldar Shafir, <em>Scarcity: Why Having Too Little Means So Much</em> (2013), and Mani et al., <em>Science</em> (2013) on the measurable tax on cognitive bandwidth imposed by acute financial scarcity; Daniel Kahneman &amp; Amos Tversky (1979) on loss aversion under asymmetric existential risks.</p>
+        <p><strong>German labour market, sanctions &amp; health research (SGB II):</strong> Empirical findings of the Institute for Employment Research (IAB) on the effects of sanctions, material shortfall, psychosocial strain and hidden poverty (non-take-up of benefits); Kroll &amp; Lampert (Robert Koch Institute) on the link between long-term unemployment, chronic stress and health inequality; Paul &amp; Moser (2009), meta-analysis on unemployment and mental health (<em>Journal of Vocational Behavior</em>).</p>
+        <p><strong>Chronic stress, the nervous system &amp; avoidance reflexes:</strong> Bruce S. McEwen (1998) on the concept of <em>allostatic load</em> (chronic overuse of physiological stress systems under persistent threat); stress and trauma psychology on hypervigilance, freezing and avoidance coping when coping resources are exhausted.</p>
+        <p><strong>Learned helplessness &amp; self-efficacy:</strong> Martin E. P. Seligman, <em>Helplessness</em> (1975), and Steven F. Maier &amp; Martin E. P. Seligman (2016) on neurobiological adaptation to uncontrollable stressors; Albert Bandura, <em>Self-Efficacy: The Exercise of Control</em> (1997) on the erosion of self-efficacy under non-contingent conditions.</p>
+        <p><strong>Data protection &amp; defence against surveillance (Privacy by Design):</strong> Ann Cavoukian, <em>Privacy by Design</em> (2009) on strict data minimisation and local processing; European principles of data minimisation (Art. 5(1)(c) GDPR) to protect vulnerable target groups from secondary stigmatisation and data leakage.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="legal">
+    <div class="section-intro">
+      <div class="eyebrow">Legal</div>
+      <p>The legal notice (Impressum) and the privacy policy (Datenschutzerklärung) are available in German only:</p>
+      <p><a href="index.html#impressum" lang="de" hreflang="de" style="color:var(--green)">Impressum</a> · <a href="index.html#datenschutz" lang="de" hreflang="de" style="color:var(--green)">Datenschutzerklärung</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  WIEDER ICH · An inquiry into what bureaucracy and scarcity do to a person.<br>
+  Active web instance: <a href="https://wieterich.github.io/" style="color:var(--green)">wieterich.github.io</a> · Independent open-source civic-tech project – no connection to any authority, no tracking, no therapy and no legal advice.<br>
+  <a href="index.html#impressum" lang="de" hreflang="de" style="color:var(--green)">Impressum</a> · <a href="index.html#datenschutz" lang="de" hreflang="de" style="color:var(--green)">Datenschutzerklärung</a> (German) · <a href="https://github.com/Wieterich/wieterich.github.io" style="color:var(--green)">Source code (MIT licence)</a> · <a href="index.html" lang="de" hreflang="de" style="color:var(--green)">Deutsche Version</a>
+</footer>
+
+<script>
+const essays = {
+  'trap-1': {
+    title: '1. The EKS trap (income estimates for the self-employed)',
+    body: `
+      <p>If you try to earn a small additional income as a self-employed person, you are forced to estimate your income 6 months in advance (EKS). If you estimate too high, the money does not cover the rent; if you estimate too low, immediate repayment demands and debt follow. The system meets precarious micro-entrepreneurs with rigid bureaucratic distrust.</p>
+
+      <h4>The reality check</h4>
+      <p>You are neither bad at maths nor financially irresponsible. The mandatory 6-month estimate is built for stable, fixed employment with predictable hours – not for fluctuating freelance work, solo self-employment or irregular income.</p>
+
+      <h4>The psychological burden</h4>
+      <p>It creates chronic financial anxiety and makes every new client contact feel like a high-stakes gamble with the authority rather than an opportunity to stabilise.</p>
+
+      <h4>How to decode it (strategy for action)</h4>
+      <p>&bull; <strong>Estimate realistically and give reasons:</strong> Estimate your income realistically and explain your assumptions in writing (e.g. previous turnover, confirmed contracts) – estimates that are too low lead to repayment demands later.<br>
+      &bull; <strong>Report fluctuations immediately:</strong> If your actual income drops or fluctuates unexpectedly, document every expense and change in income in writing straight away, instead of waiting for the final 6-month settlement, to avoid sudden repayment shocks.<br>
+      &bull; <strong>Know about the one-year review:</strong> Since July 2026, after one year of uninterrupted benefit receipt, the Jobcenter checks whether your self-employment is economically viable or whether employment could reasonably be expected of you. So keep a continuous, traceable record of turnover, contracts and the development of your business.</p>
+    `
+  },
+  'trap-2': {
+    title: '2. The placement budget trap (Vermittlungsbudget, VM)',
+    body: `
+      <p>Rule #1: You must actively apply for jobs. Rule #2: Reimbursement of application or travel costs must be approved <em>before</em> you spend the money. If you act quickly to attend a job interview and submit the receipts afterwards, reimbursement is routinely refused for lack of a “prior application”.</p>
+
+      <h4>The reality check</h4>
+      <p>This traps you in a financial double bind in which professional initiative is punished as a breach of the rules, because official processing times cannot keep pace with the speed of the real job market.</p>
+
+      <h4>The psychological burden</h4>
+      <p>Makes you feel punished for showing initiative and responding quickly to invitations.</p>
+
+      <h4>How to decode it (strategy for action)</h4>
+      <p>&bull; <strong>Apply before costs arise:</strong> Apply for coverage of application and travel costs before the costs are incurred – ideally in writing, e.g. by email to your caseworker.<br>
+      &bull; <strong>Keep every receipt &amp; digital record:</strong> If a short-notice job interview requires immediate travel costs, send the application to your caseworker by email before buying the ticket, and keep the email and all receipts.</p>
+    `
+  },
+  'trap-3': {
+    title: '3. The health vs. availability trap (double bind)',
+    body: `
+      <p>If you report that health problems, stress or exhaustion limit your capacity, lengthy medical assessments and continued pressure loom. If you declare yourself 100% fit for work without restriction, you are pushed into poorly paid, high-strain jobs that destroy your recovery and deepen burnout.</p>
+
+      <h4>The reality check</h4>
+      <p>This mechanism forces you into self-censorship, in which you have to hide your actual physical and mental condition to avoid administrative disadvantages.</p>
+
+      <h4>The psychological burden</h4>
+      <p>Chronic fear of telling the authorities the truth about your own health.</p>
+
+      <h4>How to decode it (strategy for action)</h4>
+      <p>&bull; <strong>Separate medical reality from bureaucratic compliance:</strong> Have your treating doctors certify specific, objective functional limitations (e.g. through certificates of incapacity for work or specialist statements), instead of negotiating your health verbally with caseworkers who are not medical professionals.<br>
+      &bull; <strong>Rely on written communication:</strong> Communicate questions about your capacity or health limitations in writing only, so that expectations are documented traceably and you are protected from verbal misunderstandings.</p>
+    `
+  },
+  'trap-4': {
+    title: '4. The cooperation vs. autonomy trap (double bind)',
+    body: `
+      <p>The system demands absolute cooperation and compliance with every requirement, every questionnaire and every measure. Yet following arbitrary or degrading measures undermines your self-esteem, consumes your limited cognitive bandwidth and prevents lasting stability.</p>
+
+      <h4>The reality check</h4>
+      <p>Taking part in the system often feels like a betrayal of your own dignity, while resistance triggers immediate sanctions.</p>
+
+      <h4>The psychological burden</h4>
+      <p>A deep sense of powerlessness and moral injury.</p>
+
+      <h4>How to decode it (strategy for action)</h4>
+      <p>&bull; <strong>Practise “strategic compliance”:</strong> Fulfil formal procedural obligations meticulously on paper to prevent benefit cuts, while emotionally decoupling your inner identity and self-worth from the authority’s assessment.<br>
+      &bull; <strong>Build an outer protective shield:</strong> Use private refuges such as WIEDER ICH and independent advice networks to destigmatise your experiences and to remind yourself that bureaucratic friction is a structural fault of the institution – not a mirror of your personal worth.</p>
+    `
+  },
+  'trap-5': {
+    title: '5. The local absence trap (Ortsabwesenheit, OAW – travel & reachability)',
+    body: `
+      <p>To take a short mental break, visit family in another city or attend a job interview elsewhere, you are legally required to obtain prior approval (Ortsabwesenheit) from the Jobcenter. If you stay outside the local area without consent, your entitlement to benefits lapses for the period of absence. Absences only at weekends or on public holidays need no consent if you can take note of your mail before the next working day (§ 4 ErreichbV). Since July 2026 the following also applies: anyone who misses three appointments in a row and then does not report in person within one month is deemed unreachable – all benefits then lapse, including those for rent and health insurance.</p>
+
+      <h4>The reality check</h4>
+      <p>This creates a deep sense of confinement and panoptic surveillance, turning your own home into a checkpoint.</p>
+
+      <h4>The psychological burden</h4>
+      <p>Fear around freedom of movement and restrictions on how you shape your personal life.</p>
+
+      <h4>How to decode it (strategy for action)</h4>
+      <p>&bull; <strong>Submit OAW requests in good time:</strong> Always submit requests for local absence early and give factual reasons – approval must be in place before you set off. Without an important reason, usually no more than three weeks (21 calendar days) per calendar year are possible; there is no fixed entitlement to this.<br>
+      &bull; <strong>Secure written proof:</strong> Never rely on verbal promises; always insist on written confirmation of the approval so that you are legally protected against later disputes.</p>
+    `
+  },
+  'trap-6': {
+    title: '6. The sanction spiral & objection trap',
+    body: `
+      <p>When a missed deadline or a misunderstanding triggers a hearing or a benefit reduction, the information on legal remedies points to your right to lodge an objection (Widerspruch). In many cases, however, an objection has no automatic suspensive effect – which means your money for rent or food is cut immediately while you wait months for a decision.</p>
+
+      <h4>The reality check</h4>
+      <p>This triggers acute panic and helplessness and forces people to agree to unreasonable demands just to survive.</p>
+
+      <h4>The psychological burden</h4>
+      <p>Acute fear for your financial existence and structural coercion.</p>
+
+      <h4>How to decode it (strategy for action)</h4>
+      <p>&bull; <strong>Apply for interim legal protection (urgent relief):</strong> In the case of unlawful cuts to the subsistence minimum, file urgent applications with the competent social court (Sozialgericht) and apply there for an order granting suspensive effect (§ 86b SGG).<br>
+      &bull; <strong>Bring in independent support:</strong> Contact unemployed people’s initiatives, social advice centres or lawyers specialising in social law straight away, instead of challenging decisions alone.</p>
+    `
+  },
+  'trap-7': {
+    title: '7. The joint household trap (Bedarfsgemeinschaft – imposed household assumption)',
+    body: `
+      <p>If you move in with a new partner, the Jobcenter can assume a “Bedarfsgemeinschaft” (joint household for benefit purposes) – meaning that the other person’s income and assets are drawn on to cover your needs, and invasive disclosure of someone else’s financial data is demanded. Even in flat-shares, Jobcenters sometimes ask whether a partnership exists.</p>
+
+      <h4>The reality check</h4>
+      <p>This casts suspicion on natural human solidarity and mutual help, and makes it harder to live together to save on rent.</p>
+
+      <h4>The psychological burden</h4>
+      <p>Intrusion into private relationships and social support networks.</p>
+
+      <h4>How to decode it (strategy for action)</h4>
+      <p>&bull; <strong>Draw clear contractual boundaries:</strong> From the start, keep separate sub-tenancy agreements, separate accounts and separate household budgets (e.g. for groceries and the household kitty).<br>
+      &bull; <strong>Know the legal presumption (§ 7 (3a) SGB II):</strong> For partners, a mutual will to support each other is presumed if they have lived together for more than a year, live together with a shared child, care for children or relatives in the household, or are authorised to dispose of each other’s income or assets. A plain flat-share without a partnership is not a Bedarfsgemeinschaft; get advice if a partnership is assumed.</p>
+    `
+  },
+  'trap-8': {
+    title: '8. The protected assets & disclosure trap (Schonvermögen)',
+    body: `
+      <p>Although there are statutory allowances for protected assets (Schonvermögen), proving that your modest savings or an older vehicle are below the limits requires submitting complete historical bank statements (often for the last 3 to 6 months), with every small transaction questioned with suspicion.</p>
+
+      <p>Since 1 July 2026 there is no longer a grace period (Karenzzeit) for assets. What is protected is an age-dependent allowance per person: under 30 years €5,000, from 30 years €10,000, from 40 years €12,500, from 50 years €20,000. A grace period still applies to owner-occupied residential property.</p>
+
+      <h4>The reality check</h4>
+      <p>It forces you to disclose every remaining scrap of personal independence and private financial history.</p>
+
+      <h4>The psychological burden</h4>
+      <p>Shame and the loss of basic financial privacy.</p>
+
+      <h4>How to decode it (strategy for action)</h4>
+      <p>&bull; <strong>Prepare clean records:</strong> Sort and explain regular transfers or one-off gifts on bank statements factually in advance to minimise queries and delays.<br>
+      &bull; <strong>Know your data protection rights:</strong> Find out which spending details that are not relevant to benefits (e.g. names of recipients of small amounts, or sensitive data on political parties, trade unions or health) may be blacked out under data protection rules.</p>
+    `
+  },
+  'essay-1': {
+    title: '1. Being treated as a case number: The mechanics of institutional alienation',
+    body: `
+      <p>When an institution persistently interacts with you as an administrative object rather than as a person, a documented state of social alienation develops. Withdrawing emotionally over time is not apathy – it is the way the mind protects itself when basic human recognition is missing.</p>
+
+      <h4>What the research shows</h4>
+      <p>In sociology and organisational psychology (building on Max Weber’s foundational theories of bureaucratisation (1922), Michael Lipsky’s research on <em>street-level bureaucracy</em> (1980) and modern critiques of institutions such as David Graeber’s (2015)), large administrative apparatuses are designed for scalability, uniformity and control. To process thousands of cases efficiently, human variables – such as personal history, emotional state, dignity and individual circumstances – have to be filtered out, so that only a cold numerical file remains.</p>
+      <p>When people are continually exposed to depersonalised interactions in which they are treated purely as data points or compliance risks, this triggers relational stress. The human brain is biologically wired for mutual recognition – we stabilise our self-image through how others see us and respond to us.</p>
+
+      <h4>Why emotional withdrawal is protection, not failure</h4>
+      <p>When an authority repeatedly devalues your existence, monitors it or reduces it to numbers and deadlines, remaining emotionally open towards that environment is psychologically unsustainable. Shutting down, feeling numb or keeping an inner distance is not a personal moral failure and not laziness; it is a highly developed self-protection mechanism. Your psyche builds a protective wall to preserve your core identity from the constant friction of an unfeeling system.</p>
+      <p><strong>A thought to take with you:</strong> Your inner numbness is proof of a sensitive mind protecting itself from an intrusive environment. The fact that you feel alienation shows that your humanity is intact – you recognise that you deserve to be treated as a person, because being reduced to a file feels wrong.</p>
+    `
+  },
+  'essay-2': {
+    title: '2. “So, what do you do for a living?”: The cultural weight of occupational status',
+    body: `
+      <p>Not having a standard answer ready triggers an immediate social threat response. The discomfort stems from the unspoken cultural rule that equates a job title with a person’s right to take up space.</p>
+
+      <h4>What the research shows</h4>
+      <p>In his groundbreaking work <em>Stigma</em> (1963) – complemented by Marie Jahoda’s analysis of the latent status function of work and by Robert Walker’s international research on <em>The Shame of Poverty</em> (2013) – and in his studies of the presentation of self in everyday life, the sociologist Erving Goffman showed how deeply modern identity is bound to social scripts. In industrialised market societies, paid work functions as the primary ticket into polite conversation. When someone asks about your job, they are rarely just asking about your daily tasks – they are running a quick check of your social reliability, your class position and your moral contribution.</p>
+      <p>When a person cannot provide this expected cultural shortcut, immediate friction arises. The nervous system interprets this social deviation as a threat and releases stress hormones, because cultural conditioning teaches us that not producing equals social exclusion.</p>
+
+      <h4>Why the discomfort belongs to the culture, not to you</h4>
+      <p>The tension during casual small talk does not mean you are socially incompetent; it means you are sensitive to an arbitrary cultural narrative that confuses economic output with human worth. For centuries, human worth was measured by belonging to a community, care, creativity and endurance – not by job titles.</p>
+      <p><strong>A thought to take with you:</strong> The discomfort you feel at this question is a rational reaction to an irrational social fixation. Your worth cannot be squeezed into a job description, and protecting your peace instead of inventing an excuse is an act of quiet dignity.</p>
+    `
+  },
+  'essay-3': {
+    title: '3. Not being able to open the mail: The neurobiology of avoidance',
+    body: `
+      <p>In stress psychology, an unpredictable threat that cannot easily be controlled conditions the nervous system to react before you even know what is in the envelope. Putting the letter aside is an avoidance reflex – the nervous system temporarily blocks an expected overload when mental reserves are already exhausted.</p>
+
+      <h4>What the research shows</h4>
+      <p>Trauma and stress psychophysiology – in particular Bruce McEwen’s concept of <em>allostatic load</em> (1998) and research on uncontrollable stressors – shows: when a person is exposed to chronic, unpredictable and consequential demands from an authority (such as a Jobcenter, housing office or debt collection agency), the brain’s amygdala switches into a permanent state of hypervigilance. Every official letter carries the statistical likelihood of bad news – a sanction, a missed deadline, a repayment demand or an invasive questionnaire.</p>
+      <p>When your nervous system is already operating close to its limit, opening an envelope triggers an acute fight-flight-freeze response. Freezing or putting the letter away is not procrastination; it is an involuntary physiological emergency brake. The brain calculates that current mental bandwidth cannot withstand another blow, and locks the door to protect you from acute decompensation.</p>
+
+      <h4>Regaining compassion for your own reactions</h4>
+      <p>Feeling ashamed of not opening an envelope adds secondary stress to an already overloaded nervous system. Understanding that avoidance is a physical survival reflex changes everything: you are not weak; your nervous system is simply exhausted from constantly bracing for the next impact.</p>
+      <p><strong>A thought to take with you:</strong> Give yourself permission to pause. When you do finally open that letter – whether today, tomorrow or once you have found support – do it gently, knowing that the hesitation was your body’s way of protecting you until you had the strength to look.</p>
+    `
+  },
+  'essay-4': {
+    title: '4. Work and money – a difficult calculation: The bandwidth tax of scarcity',
+    body: `
+      <p>Behavioural research on scarcity shows that constantly calculating the tightest margins consumes enormous amounts of cognitive bandwidth. When the calculation barely changes your actual standard of living – or threatens to destabilise what little security you have – hesitation is not a lack of drive but a rational response to a high-risk equation.</p>
+
+      <h4>What the research shows</h4>
+      <p>Groundbreaking behavioural studies on scarcity (<em>Scarcity</em>, 2013; Mani et al., <em>Science</em>, 2013), together with Pamela Herd and Donald Moynihan’s research on <em>Administrative Burden</em> (2018), demonstrated that living with tight financial and administrative margins strains the brain’s cognitive bandwidth about as much as sleep deprivation or fever.</p>
+      <p>When every single euro has to be meticulously accounted for, your brain is forced into an uninterrupted background calculation. On top of that, in many modern social security systems, taking up poorly paid or precarious temporary work triggers immediate bureaucratic complications – loss of housing benefit, recalculation of benefits, sudden repayment demands when estimates differ, and high travel costs – which in the end adds up to almost zero financial gain.</p>
+
+      <h4>The rationality of hesitation</h4>
+      <p>Outsiders often misread hesitation as laziness. In reality it is highly complex risk management. Why trade predictable stability and massive administrative effort for an exhausting job that leaves you just as penniless and completely drained?</p>
+      <p><strong>A thought to take with you:</strong> Your reluctance to throw yourself blindly into poorly paid, high-strain work is not a lack of work ethic; it is intelligent survival maths. You are protecting your energy from bad investments.</p>
+    `
+  },
+  'essay-5': {
+    title: '5. Years of applications and rejections: The trap of learned helplessness',
+    body: `
+      <p>When sustained effort persistently brings no predictable result, psychology calls the outcome learned helplessness – a state in which the brain turns motivation down to save energy from futile effort. Eventually, external rejection is internalised and undermines the basic sense of self-efficacy.</p>
+
+      <h4>What the research shows</h4>
+      <p>The theory of learned helplessness founded by Martin Seligman (1975; developed further with Steven Maier, 2016), Albert Bandura’s research on self-efficacy (1997) and the meta-analysis by Paul &amp; Moser (2009) on the psychological effects of prolonged unemployment explain how living systems respond to non-contingent environments – situations in which your actions have no reliable influence on the outcome. When you send out hundreds of individual applications and experience ghosting, automated rejections and superficial interviews, your brain registers a clear pattern: effort does not lead to reward.</p>
+      <p>To prevent a total psychological collapse, the brain adapts by turning down motivation and expectation. This is not moral decay but a protective dampening of hope, meant to cushion the repeated pain of rejection.</p>
+
+      <h4>Reclaiming your agency</h4>
+      <p>When the job market works like a black box, it is easy to internalise rejections. Remind yourself that application algorithms, age discrimination, CV filters and economic friction have nothing to do with your actual abilities or talents.</p>
+      <p><strong>A thought to take with you:</strong> Your exhaustion after years of closed doors is completely justified. The system has not offered a reliable path – not because your efforts were worthless, but because the mechanism is broken.</p>
+    `
+  },
+  'essay-6': {
+    title: '6. Isolation: The quiet shrinking of the social world',
+    body: `
+      <p>Long-term unemployment imperceptibly narrows a person’s social world – both because taking part costs money and because our culture strongly stigmatises unemployment. Sociologists observe that stigmatised experiences often lead to self-isolation: people withdraw to avoid unsolicited advice, subtle comparisons or constant explanations to friends whose everyday lives run on a completely different track.</p>
+
+      <h4>What the research shows</h4>
+      <p>Erving Goffman’s work on social stigma (1963), the Marienthal study (1933) on the shrinking of social time and relationships, and health data from the Robert Koch Institute (Kroll &amp; Lampert) show how people who carry an invisible or devalued stigma quite naturally begin to manage information through withdrawal. Social interactions require resources: buying a coffee, paying travel costs, dressing to social standards and – above all – having the communicative bandwidth to perform good spirits.</p>
+      <p>When money is tight and energy is used up by bureaucracy, socialising becomes an exhausting performance. Friends with secure jobs often offer toxic positivity or well-meant advice (“Have you tried updating your CV?”), which unintentionally deepens the alienation and draws people back into safe solitude.</p>
+
+      <h4>Solitude vs. isolation</h4>
+      <p>While isolation can hurt, chosen solitude can also become a refuge from judgement. Recognising that your withdrawal is a temporary shield against social incomprehension softens self-reproach.</p>
+      <p><strong>A thought to take with you:</strong> You owe no one an explanation or a performance of busyness. Protecting your peace in retreat is completely legitimate while you gather your strength.</p>
+    `
+  },
+  'essay-7': {
+    title: '7. When the Jobcenter governs your whole life: The administrative bandwidth tax',
+    body: `
+      <p>Research on cognitive load shows: when survival and compliance occupy the front of the mind every single day, the brain’s capacity for curiosity, creativity or long-term thinking is crowded out. Living in constant administrative alert leaves hardly any bandwidth for anything outside the system.</p>
+
+      <h4>What the research shows</h4>
+      <p>Bureaucratic compliance is work – unpaid, high-stakes cognitive work. Keeping track of deadlines, compiling bank statements, responding to hearings, preparing for appointments and decoding convoluted official decisions all draw on executive functions.</p>
+      <p>Psychological studies on cognitive load (cognitive load theory) and Herd &amp; Moynihan’s analysis of <em>learning and compliance costs</em> (2018) show that fluid intelligence and the ability to plan long-term drop sharply when working memory is permanently occupied with urgent obligations. You cannot plan a career change or dream about the future when your immediate survival depends on filling in a form without errors by Thursday.</p>
+
+      <h4>Recognising the invisible work</h4>
+      <p>You work hard every day – not necessarily in a conventional job, but in the gruelling full-time job of managing an administrative system designed around friction.</p>
+      <p><strong>A thought to take with you:</strong> If you feel you have no energy left for hobbies or big dreams, do not blame yourself. Your mental bandwidth has been fully taken up with keeping the machinery running.</p>
+    `
+  },
+  'essay-8': {
+    title: '8. The low-wage trap (working for a few euros): The rational economics of time and survival',
+    body: `
+      <p>When poorly paid jobs offer little or no financial advantage over basic income support, people face a harsh economic dilemma: wearing themselves out in exhausting work for a vanishingly small net gain, or preserving their own time while remaining just as financially precarious. This conflict is a rational economic calculation, not a lack of diligence.</p>
+
+      <h4>What the research shows</h4>
+      <p>Labour economics, behavioural research (including Kahneman &amp; Tversky’s loss aversion, 1979) and empirical findings on benefit withdrawal rates in the low-wage sector consistently show that people assess paid work by its net marginal benefit – taking into account commuting costs, work clothing, lost benefits, cuts to housing benefit and physical wear and tear. When the financial improvement from a 40-hour week under hard conditions approaches zero after all costs, the economic incentive collapses.</p>
+      <p>Society often presents this as moral failure, but behavioural science shows that it is crystal-clear, rational calculation. People want meaningful work; what they reject is exploitation dressed up as opportunity.</p>
+
+      <h4>Honouring your economic clarity</h4>
+      <p>Recognising that your time, your physical health and your mental integrity have a value of their own is not cynicism – it is deep self-respect.</p>
+      <p><strong>A thought to take with you:</strong> Refusing to trade your life for a vanishingly small return is a sign of healthy self-esteem. You know your worth better than an exploitative market does.</p>
+    `
+  },
+  'essay-9': {
+    title: '9. The high-wire reality: Living without a safety buffer',
+    body: `
+      <p>For people with financial reserves or safety nets, a mistake, a missed deadline or a failed job interview is an inconvenience – a temporary bump in the road. In a system of precarity, however, the financial and administrative penalties are asymmetric: a single misstep can immediately trigger an existential crisis. Scarcity research shows that a life without a safety net forces chronic hypervigilance, because every routine decision carries maximum risk. Expecting someone to stay relaxed or optimistic while balancing on a high wire without a net ignores the reality of a life without a buffer.</p>
+
+      <h4>What the research shows</h4>
+      <p>Risk asymmetry is one of the defining features of economic precarity (documented, among others, in the scarcity research of Mullainathan &amp; Shafir and in IAB studies on the material and psychosocial effects of benefit reductions under SGB II). Wealthy or secure people can absorb shocks – a car breakdown, a medical bill, a late payment – without their life course changing. For someone without financial reserves, exactly the same shock triggers loss of housing, power cut-offs, debt spirals and official sanctions.</p>
+      <p>This constant exposure to catastrophic consequences keeps the nervous system in a permanent state of alarm. Hypervigilance is the brain’s rational adaptation to an environment in which a single mistake has unlimited negative consequences.</p>
+
+      <h4>Letting go of the expectation of calm</h4>
+      <p>If you constantly feel on edge, it is because your everyday life requires balancing on a tightrope without a net. Expecting yourself to feel carefree in a zero-buffer zone is like asking someone to relax while holding their breath underwater.</p>
+      <p><strong>A thought to take with you:</strong> Your vigilance is a testament to your endurance. So far you have come through every high-stakes moment with your mind and your resilience. Be gentle with yourself – you deserve a safety net.</p>
+    `
+  }
+};
+
+function openModal(essayId) {
+  const data = essays[essayId];
+  if (!data) return;
+  document.getElementById('modal-title').textContent = data.title;
+  document.getElementById('modal-body').innerHTML = data.body + (essayId.indexOf('trap-') === 0 ? '<p class="small" style="margin-top:20px"><em>General information, not legal advice for individual cases. Legal status: 1 July 2026. For your own case, contact an independent social advice service or a lawyer specialising in social law.</em></p>' : '');
+  document.getElementById('modal-overlay').classList.add('open');
+  const cb = document.querySelector('.close-btn'); if (cb) cb.focus();
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function handleOutsideClick(event) {
+  if (event.target.id === 'modal-overlay') {
+    closeModal();
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal();
+});
+
+document.getElementById('saveTxt').addEventListener('click', () => {
+  const text = document.getElementById('thought').value;
+  if (!text.trim()) return;
+  const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'wieder-ich-notes.txt';
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+document.getElementById('clearAll').addEventListener('click', () => {
+  document.getElementById('thought').value = '';
+});
+</script>
+</body>
+</html>
