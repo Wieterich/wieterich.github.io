@@ -156,7 +156,7 @@ footer{border-top:1px solid var(--line);padding:28px 20px;color:var(--muted);fon
         <div>
           <div class="tile-header"><span class="pill">Sicherheit &amp; Ökonomie</span></div>
           <h3>8. Die Niedriglohn-Falle (Arbeiten für wenige Euro)</h3>
-          <p>Wenn schlecht bezahlte Jobs kaum oder gar keinen finanziellen Vorteil gegenüber der Grundsicherung bieten, stehen Menschen vor einem harten ökonomischen Dilemma: sich in erschöpfender Arbeit für einen verschwindend geringen Nettogewinn aufzureiben oder die eigene Zeit zu bewahren, während man finanziell genauso prekär dasteht. Dieser Konflikt ist eine rationale ökonomische Kalkulation, kein Mangel an Fleiß.</p>
+          <p>Wenn schlecht bezahlte Jobs nach Abzug von Fahrt- und sonstigen Kosten oft nur einen geringen finanziellen Vorteil gegenüber der Grundsicherung bieten, stehen Menschen vor einem harten ökonomischen Dilemma: sich in erschöpfender Arbeit für einen verschwindend geringen Nettogewinn aufzureiben oder die eigene Zeit zu bewahren, während man finanziell genauso prekär dasteht. Dieser Konflikt ist eine rationale ökonomische Kalkulation, kein Mangel an Fleiß.</p>
         </div>
         <span class="explore-hint">Forschungs-Essay lesen &rarr;</span>
       </button>
@@ -198,7 +198,7 @@ footer{border-top:1px solid var(--line);padding:28px 20px;color:var(--muted);fon
         <div>
           <div class="tile-header"><span class="pill">EKS-Falle</span></div>
           <h3>1. Die EKS-Falle (Einkommensschätzungen)</h3>
-          <p>Du musst freiberufliche Einnahmen 6 Monate im Voraus schätzen. Zu hoch geschätzt reicht das Geld nicht für die Miete; zu niedrig geschätzt folgen sofortige Rückforderungen und Schulden.</p>
+          <p>Du musst Einnahmen aus selbstständiger Tätigkeit 6 Monate im Voraus schätzen. Zu hoch geschätzt bekommst du vorerst weniger Geld – die Differenz wird erst nach der abschließenden Entscheidung nachgezahlt. Zu niedrig geschätzt verlangt das Jobcenter nach Ende des Bewilligungszeitraums zu viel gezahltes Geld zurück.</p>
         </div>
         <span class="explore-hint">Dekodierungsstrategie lesen &rarr;</span>
       </button>
@@ -207,7 +207,7 @@ footer{border-top:1px solid var(--line);padding:28px 20px;color:var(--muted);fon
         <div>
           <div class="tile-header"><span class="pill">VM-Falle</span></div>
           <h3>2. Die Vermittlungsbudget-Falle (VM)</h3>
-          <p>Du musst dich aktiv bewerben, aber alle Reise- oder Bewerbungskosten müssen vor der Ausgabe genehmigt werden – ein Teufelskreis bei spontanen Vorstellungsgesprächen.</p>
+          <p>Du musst dich aktiv bewerben, aber alle Reise- oder Bewerbungskosten müssen beantragt werden, bevor sie entstehen – ein formloser Antrag genügt, wird aber bei spontanen Vorstellungsgesprächen leicht vergessen.</p>
         </div>
         <span class="explore-hint">Dekodierungsstrategie lesen &rarr;</span>
       </button>
@@ -277,12 +277,12 @@ footer{border-top:1px solid var(--line);padding:28px 20px;color:var(--muted);fon
 
     <div class="panel">
       <label for="thought" class="small">Deine Gedanken (bleiben auf deinem Gerät)</label>
-      <textarea id="thought" placeholder="Schreib auf, was dir auf dem Herzen liegt, oder lass dieses Feld einfach komplett leer..."></textarea>
+      <textarea id="thought" autocomplete="off" placeholder="Schreib auf, was dir auf dem Herzen liegt, oder lass dieses Feld einfach komplett leer..."></textarea>
       <div class="actions">
         <button class="btn" id="saveTxt">Gedanken als .txt-Datei auf meinem Gerät speichern</button>
         <button class="btn secondary" id="clearAll">Alles löschen</button>
       </div>
-      <p class="small" style="margin-top:12px">Ein Klick auf „Speichern“ erzeugt eine Textdatei direkt auf deinem Gerät, damit du deine Notizen aufbewahren kannst. Du kannst alles jederzeit dauerhaft löschen.</p>
+      <p class="small" style="margin-top:12px">Ein Klick auf „Speichern“ erzeugt eine Textdatei direkt auf deinem Gerät, damit du deine Notizen aufbewahren kannst. Du kannst das Feld jederzeit leeren; eine bereits gespeicherte Datei löschst du selbst auf deinem Gerät.</p>
     </div>
 
     <div class="panel green" style="margin-top:24px;">
@@ -380,7 +380,7 @@ footer{border-top:1px solid var(--line);padding:28px 20px;color:var(--muted);fon
       <div style="padding-top:14px;color:#43514b;font-size:.94rem">
         <p><strong>Administrative Burden (Verwaltungslasten &amp; Nichtinanspruchnahme):</strong> Pamela Herd &amp; Donald P. Moynihan, <em>Administrative Burden: Policymaking by Other Means</em> (2018) – systematisiert Lernkosten (<em>Learning Costs</em>), Befolgungskosten (<em>Compliance Costs</em>) und psychologische Kosten (<em>Psychological Costs</em>: Stigma, Autonomieverlust, chronischer Stress) an der Schnittstelle zwischen Bürger:innen und Sozialstaat.</p>
         <p><strong>Bürokratie, Street-Level Bureaucracy &amp; Entfremdung:</strong> Max Weber, <em>Wirtschaft und Gesellschaft</em> (1922) zur bürokratischen Rationalisierung und Entpersönlichung; Michael Lipsky, <em>Street-Level Bureaucracy</em> (1980) zu Ermessensspielräumen, Standardisierung und struktureller Reibung im Behördenalltag; David Graeber, <em>The Utopia of Rules</em> (2015) zur asymmetrischen Deutungs- und Definitionsmacht starrer Regelwerke.</p>
-        <p><strong>Erwerbsnormen, latente Funktionen &amp; soziales Stigma:</strong> Marie Jahoda, Paul Lazarsfeld &amp; Hans Zeisel, <em>Die Arbeitslosen von Marienthal</em> (1933) sowie Jahodas Modell der fünf latenten Funktionen von Erwerbsarbeit (Zeitstruktur, Sozialkontakte, kollektive Ziele, Status/Identität, regelmäßige Aktivität); Erving Goffman, <em>Stigma</em> (1963) über soziale Identitätsbedrohung, Informationskontrolle und Rückzug; Robert Walker et al., <em>The Shame of Poverty</em> (2013) zur globalen Verknüpfung von Armut und sozialer Beschämung.</p>
+        <p><strong>Erwerbsnormen, latente Funktionen &amp; soziales Stigma:</strong> Marie Jahoda, Paul Lazarsfeld &amp; Hans Zeisel, <em>Die Arbeitslosen von Marienthal</em> (1933) sowie Jahodas Modell der fünf latenten Funktionen von Erwerbsarbeit (Zeitstruktur, Sozialkontakte, kollektive Ziele, Status/Identität, regelmäßige Aktivität); Erving Goffman, <em>Stigma</em> (1963) über soziale Identitätsbedrohung, Informationskontrolle und Rückzug; Robert Walker, <em>The Shame of Poverty</em> (2014) zur globalen Verknüpfung von Armut und sozialer Beschämung.</p>
         <p><strong>Knappheit, kognitive Bandbreite &amp; Risikoasymmetrie:</strong> Sendhil Mullainathan &amp; Eldar Shafir, <em>Scarcity: Why Having Too Little Means So Much</em> (2013) sowie Mani et al., <em>Science</em> (2013) zur messbaren Taxierung kognitiver Bandbreite durch akute finanzielle Knappheit; Daniel Kahneman &amp; Amos Tversky (1979) zur Verlustaversion unter asymmetrischen Existenzrisiken.</p>
         <p><strong>Deutsche Arbeitsmarkt-, Sanktions- &amp; Gesundheitsforschung (SGB II):</strong> Empirische Befunde des Instituts für Arbeitsmarkt- und Berufsforschung (IAB) zu Sanktionsfolgen, materieller Unterdeckung, psychosozialer Belastung und verdeckter Armut (Nichtinanspruchnahme von Leistungen); Kroll &amp; Lampert (Robert Koch-Institut) zum Zusammenhang von Langzeitarbeitslosigkeit, chronischem Stress und gesundheitlicher Ungleichheit; Paul &amp; Moser (2009), Metaanalyse zu Arbeitslosigkeit und psychischer Gesundheit (<em>Journal of Vocational Behavior</em>).</p>
         <p><strong>Chronischer Stress, Nervensystem &amp; Vermeidungsreflexe:</strong> Bruce S. McEwen (1998) zum Konzept der <em>allostatischen Last</em> (chronische Überbeanspruchung physiologischer Stresssysteme bei dauerhafter Bedrohung); Stress- und Traumapsychologie zu Hypervigilanz, Erstarrungs- und Vermeidungsbewältigung (<em>Avoidance Coping</em>) bei erschöpften Bewältigungsressourcen.</p>
@@ -451,7 +451,7 @@ const essays = {
   'trap-1': {
     title: '1. Die EKS-Falle (Einkommensschätzungen für Selbstständige)',
     body: `
-      <p>Wenn du versuchst, ein kleines ergänzendes Einkommen als Selbstständige:r zu erzielen, wirst du gezwungen, deine Einnahmen 6 Monate im Voraus zu schätzen. Schätzt du zu hoch, reicht das Geld nicht für die Miete; schätzt du zu niedrig, folgen sofortige Rückforderungen und Schulden. Das System begegnet prekären Kleinstunternehmer:innen mit starrem bürokratischem Misstrauen.</p>
+      <p>Wenn du versuchst, ein kleines ergänzendes Einkommen als Selbstständige:r zu erzielen, wirst du gezwungen, deine Einnahmen 6 Monate im Voraus zu schätzen. Schätzt du zu hoch, bekommst du vorerst weniger Geld – die Differenz wird nach der abschließenden Entscheidung nachgezahlt, aber bis dahin kann es knapp werden. Schätzt du zu niedrig, verlangt das Jobcenter nach Ende des Bewilligungszeitraums zu viel gezahltes Geld zurück. Das System begegnet prekären Kleinstunternehmer:innen mit starrem bürokratischem Misstrauen.</p>
       
       <h4>Der Realitätscheck</h4>
       <p>Du bist weder schlecht in Mathe noch finanziell unverantwortlich. Die verpflichtende 6-Monats-Schätzung ist für stabile, feste Angestelltenverhältnisse mit planbaren Stunden gebaut – nicht für schwankende Freelancer-Aufträge, Solo-Selbstständigkeit oder unregelmäßige Einkünfte.</p>
@@ -461,17 +461,17 @@ const essays = {
 
       <h4>Wie man sie dekodiert (Handlungsstrategie)</h4>
       <p>&bull; <strong>Realistisch schätzen und begründen:</strong> Schätze dein Einkommen realistisch und begründe deine Annahmen schriftlich (z. B. bisherige Umsätze, feste Aufträge) – zu niedrige Schätzungen führen später zu Erstattungsforderungen.<br>
-      &bull; <strong>Schwankungen sofort melden:</strong> Wenn deine tatsächlichen Einnahmen unerwartet einbrechen oder schwanken, dokumentiere jede Ausgabe und Einkommensänderung sofort schriftlich, statt auf die 6-monatige Schlussabrechnung zu warten, um plötzliche Rückforderungsschocks zu vermeiden.<br>
-      &bull; <strong>Die Ein-Jahres-Prüfung kennen:</strong> Seit Juli 2026 prüft das Jobcenter nach einem Jahr ununterbrochenen Leistungsbezugs, ob deine Selbstständigkeit wirtschaftlich tragfähig ist oder ob eine Beschäftigung zumutbar wäre. Halte Umsätze, Aufträge und deine geschäftliche Entwicklung deshalb laufend nachvollziehbar fest.</p>
+      &bull; <strong>Abweichungen sofort melden:</strong> Weichen deine Einnahmen deutlich von der Schätzung ab – nach oben oder unten –, melde das sofort schriftlich und dokumentiere jede Einnahme und Ausgabe, statt auf die Schlussabrechnung zu warten. Bei höheren Einnahmen vermeidest du so spätere Rückforderungen, bei niedrigeren kann die vorläufige Leistung angepasst werden.<br>
+      &bull; <strong>Die Ein-Jahres-Prüfung kennen:</strong> Seit Juli 2026 prüft das Jobcenter spätestens nach einem Jahr ununterbrochenen Leistungsbezugs, ob deine Selbstständigkeit wirtschaftlich tragfähig ist oder ob eine Beschäftigung zumutbar wäre. Halte Umsätze, Aufträge und deine geschäftliche Entwicklung deshalb laufend nachvollziehbar fest.</p>
     `
   },
   'trap-2': {
     title: '2. Die Vermittlungsbudget-Falle (VM)',
     body: `
-      <p>Regel #1: Du musst dich aktiv bewerben. Regel #2: Erstattungen für Bewerbungs- oder Reisekosten müssen genehmigt werden, <em>bevor</em> du das Geld ausgibst. Wenn du schnell handelst, um ein Vorstellungsgespräch wahrzunehmen, und die Belege später einreichst, wird die Erstattung routinemäßig mangels „vorheriger Antragstellung“ abgelehnt.</p>
+      <p>Regel #1: Du musst dich aktiv bewerben. Regel #2: Erstattungen für Bewerbungs- oder Reisekosten müssen beantragt werden, <em>bevor</em> die Kosten entstehen – ein formloser Antrag, z. B. per E-Mail, genügt. Wenn du schnell handelst, um ein Vorstellungsgespräch wahrzunehmen, und die Belege später einreichst, wird die Erstattung routinemäßig mangels „vorheriger Antragstellung“ abgelehnt.</p>
 
       <h4>Der Realitätscheck</h4>
-      <p>Dies fängt dich in einem finanziellen Double Bind, in dem berufliche Eigeninitiative als Regelverstoß bestraft wird, weil behördliche Bearbeitungszeiten nicht mit der Geschwindigkeit des echten Arbeitsmarktes mithalten können.</p>
+      <p>Dies fängt dich in einem finanziellen Double Bind, in dem berufliche Eigeninitiative als Regelverstoß bestraft wird, weil der Antrag gestellt sein muss, bevor Kosten entstehen – auch wenn die Einladung kurzfristig kommt.</p>
 
       <h4>Die psychologische Belastung</h4>
       <p>Gibt dir das Gefühl, dafür bestraft zu werden, dass du Initiative zeigst und schnell auf Einladungen reagierst.</p>
@@ -516,7 +516,7 @@ const essays = {
   'trap-5': {
     title: '5. Die Ortsabwesenheits-Falle (OAW – Reisen & Erreichbarkeit)',
     body: `
-      <p>Um eine kurze mentale Pause einzulegen, Familie in einer anderen Stadt zu besuchen oder ein auswärtiges Vorstellungsgespräch wahrzunehmen, bist du gesetzlich verpflichtet, vorab eine Genehmigung (Ortsabwesenheit) beim Jobcenter einzuholen. Hältst du dich ohne Zustimmung außerhalb des näheren Bereichs auf, entfällt der Leistungsanspruch für die Zeit der Abwesenheit. Reine Wochenend- oder Feiertagsabwesenheiten brauchen keine Zustimmung, wenn du Post vor dem nächsten Werktag zur Kenntnis nehmen kannst (§ 4 ErreichbV). Seit Juli 2026 gilt außerdem: Wer drei Meldetermine in Folge versäumt und sich danach nicht innerhalb eines Monats persönlich meldet, gilt als nicht erreichbar – dann entfallen alle Leistungen, auch für Miete und Krankenversicherung.</p>
+      <p>Um eine kurze mentale Pause einzulegen, Familie in einer anderen Stadt zu besuchen oder ein auswärtiges Vorstellungsgespräch wahrzunehmen, bist du gesetzlich verpflichtet, vorab eine Genehmigung (Ortsabwesenheit) beim Jobcenter einzuholen. Hältst du dich ohne Zustimmung außerhalb des näheren Bereichs auf, entfällt der Leistungsanspruch für die Zeit der Abwesenheit. Reine Wochenend- oder Feiertagsabwesenheiten brauchen keine Zustimmung, wenn du Post vor dem nächsten Werktag zur Kenntnis nehmen kannst (§ 4 ErreichbV). Seit Juli 2026 gilt außerdem: Wer trotz schriftlicher Belehrung über die Rechtsfolgen drei Meldetermine in Folge ohne wichtigen Grund versäumt, gilt als nicht erreichbar. Ab dem Folgemonat entfällt zunächst der Regelbedarf; meldest du dich in diesem Monat persönlich beim Jobcenter, giltst du als durchgehend erreichbar. Sonst entfallen alle Leistungen – auch für Miete und Krankenversicherung –, bis du dich persönlich meldest, längstens bis zum Ende des Bewilligungszeitraums.</p>
 
       <h4>Der Realitätscheck</h4>
       <p>Dies erzeugt ein tiefes Gefühl der Eingesperrtheit und panoptischen Überwachung, wodurch das eigene Zuhause zu einer Kontrollstation wird.</p>
@@ -532,7 +532,7 @@ const essays = {
   'trap-6': {
     title: '6. Die Sanktionsspirale & Widerspruchs-Falle',
     body: `
-      <p>Wenn eine verpasste Frist oder ein Missverständnis eine Anhörung oder Leistungsminderung auslöst, verweist die Rechtsbehelfsbelehrung auf das Recht zum Widerspruch. Ein Widerspruch hat jedoch in vielen Fällen keine automatische aufschiebende Wirkung – was bedeutet, dass dein Geld für Miete oder Lebensmittel sofort gekürzt wird, während du monatelang auf eine Entscheidung wartest.</p>
+      <p>Wenn eine verpasste Frist oder ein Missverständnis eine Leistungsminderung auslöst, verweist die Rechtsbehelfsbelehrung des Bescheids auf das Recht zum Widerspruch. Ein Widerspruch hat jedoch in vielen Fällen keine automatische aufschiebende Wirkung – was bedeutet, dass dein Geld für Miete oder Lebensmittel sofort gekürzt wird, während du monatelang auf eine Entscheidung wartest.</p>
 
       <h4>Der Realitätscheck</h4>
       <p>Dies löst akute Panik und Hilflosigkeit aus und zwingt Menschen dazu, unzumutbaren Forderungen zuzustimmen, nur um zu überleben.</p>
@@ -541,7 +541,8 @@ const essays = {
       <p>Akute finanzielle Existenzangst und struktureller Zwang.</p>
 
       <h4>Wie man sie dekodiert (Handlungsstrategie)</h4>
-      <p>&bull; <strong>Einstweiligen Rechtsschutz beantragen (Eilrechtsschutz):</strong> Nutze bei unrechtmäßigen Kürzungen des Existenzminimums Eilanträge beim zuständigen Sozialgericht und beantrage dort die Anordnung der aufschiebenden Wirkung (§ 86b SGG).<br>
+      <p>&bull; <strong>Widerspruch fristgerecht einlegen:</strong> Lege innerhalb eines Monats nach Bekanntgabe des Bescheids schriftlich Widerspruch beim Jobcenter ein – erst dann kann das Sozialgericht die aufschiebende Wirkung anordnen.<br>
+      &bull; <strong>Einstweiligen Rechtsschutz beantragen (Eilrechtsschutz):</strong> Nutze bei unrechtmäßigen Kürzungen des Existenzminimums Eilanträge beim zuständigen Sozialgericht und beantrage dort die Anordnung der aufschiebenden Wirkung (§ 86b SGG).<br>
       &bull; <strong>Unabhängige Unterstützung einschalten:</strong> Wende dich sofort an Erwerbsloseninitiativen, Sozialberatungsstellen oder Fachanwält:innen für Sozialrecht, statt Bescheide allein anzufechten.</p>
     `
   },
@@ -564,9 +565,9 @@ const essays = {
   'trap-8': {
     title: '8. Die Schonvermögens- & Offenlegungs-Falle',
     body: `
-      <p>Obwohl es gesetzliche Freibeträge für geschütztes Vermögen (Schonvermögen) gibt, erfordert der Nachweis, dass deine bescheidenen Ersparnisse oder ein älteres Fahrzeug unter den Grenzen liegen, die Vorlage lückenloser historischer Kontoauszüge (oft der letzten 3 bis 6 Monate), wobei jede kleine Buchung misstrauisch hinterfragt wird.</p>
+      <p>Obwohl es gesetzliche Freibeträge für geschütztes Vermögen (Schonvermögen) gibt, erfordert der Nachweis, dass deine bescheidenen Ersparnisse oder ein älteres Fahrzeug unter den Grenzen liegen, die Vorlage lückenloser historischer Kontoauszüge (in der Regel der letzten 3 Monate), wobei jede kleine Buchung misstrauisch hinterfragt wird.</p>
 
-      <p>Seit dem 1. Juli 2026 gibt es beim Vermögen keine Karenzzeit mehr. Geschützt ist ein altersabhängiger Freibetrag pro Person: unter 30 Jahren 5.000 €, ab 30 Jahren 10.000 €, ab 40 Jahren 12.500 €, ab 50 Jahren 20.000 €. Für selbstgenutztes Wohneigentum gilt weiterhin eine Karenzzeit.</p>
+      <p>Für Bewilligungszeiträume, die ab dem 1. Juli 2026 beginnen, gibt es beim Vermögen keine Karenzzeit mehr. Geschützt ist ein altersabhängiger Freibetrag pro Person: unter 30 Jahren 5.000 €, ab 30 Jahren 10.000 €, ab 40 Jahren 12.500 €, ab 50 Jahren 20.000 €. Für selbstgenutztes Wohneigentum gilt weiterhin eine Karenzzeit.</p>
 
       <h4>Der Realitätscheck</h4>
       <p>Es zwingt dich dazu, jeden verbliebenen Rest persönlicher Unabhängigkeit und privater Finanzgeschichte offenzulegen.</p>
@@ -576,7 +577,7 @@ const essays = {
 
       <h4>Wie man sie dekodiert (Handlungsstrategie)</h4>
       <p>&bull; <strong>Saubere Nachweise vorbereiten:</strong> Ordne und erläutere regelmäßige Überweisungen oder einmalige Zuwendungen auf Kontoauszügen vorab sachlich, um Rückfragen und Verzögerungen zu minimieren.<br>
-      &bull; <strong>Datenschutzrechte kennen:</strong> Informiere dich darüber, welche nicht leistungsrelevanten Ausgabendetails (z. B. Empfängernamen bei Kleinbeträgen oder sensible Daten zu Parteien, Gewerkschaften oder Gesundheit) nach Datenschutzvorgaben geschwärzt werden dürfen.</p>
+      &bull; <strong>Datenschutzrechte kennen:</strong> Informiere dich darüber, welche nicht leistungsrelevanten Ausgabendetails (z. B. Empfängernamen bei Kleinbeträgen oder sensible Daten zu Parteien, Gewerkschaften oder Gesundheit) nach Datenschutzvorgaben geschwärzt werden dürfen. Beträge und Einnahmen dürfen nicht geschwärzt werden.</p>
     `
   },
   'essay-1': {
@@ -599,7 +600,7 @@ const essays = {
       <p>Keine Standardantwort parat zu haben, löst eine unmittelbare soziale Bedrohungsreaktion aus. Das Unbehagen rührt von der unausgesprochenen kulturellen Regel her, die eine Berufsbezeichnung mit dem Recht eines Menschen gleichsetzt, Raum einzunehmen.</p>
 
       <h4>Was die Forschung zeigt</h4>
-      <p>Der Soziologe Erving Goffman zeigte in seinem wegweisenden Werk <em>Stigma</em> (1963) – ergänzt durch Marie Jahodas Analyse der latenten Statusfunktion von Arbeit sowie Robert Walkers internationaler Forschung zu <em>The Shame of Poverty</em> (2013) – und seinen Studien zur Selbstdarstellung im Alltag, wie tief moderne Identität an soziale Skripte gebunden ist. In industrialisierten Marktgesellschaften fungiert Erwerbsarbeit als primäre Eintrittskarte für höfliche Konversation. Wenn jemand nach deinem Beruf fragt, fragt er selten nur nach deinen täglichen Aufgaben – er prüft im Schnelldurchlauf deine soziale Verlässlichkeit, deine Klassenzugehörigkeit und deinen moralischen Beitrag.</p>
+      <p>Der Soziologe Erving Goffman zeigte in seinem wegweisenden Werk <em>Stigma</em> (1963) – ergänzt durch Marie Jahodas Analyse der latenten Statusfunktion von Arbeit sowie Robert Walkers internationaler Forschung zu <em>The Shame of Poverty</em> (2014) – und seinen Studien zur Selbstdarstellung im Alltag, wie tief moderne Identität an soziale Skripte gebunden ist. In industrialisierten Marktgesellschaften fungiert Erwerbsarbeit als primäre Eintrittskarte für höfliche Konversation. Wenn jemand nach deinem Beruf fragt, fragt er selten nur nach deinen täglichen Aufgaben – er prüft im Schnelldurchlauf deine soziale Verlässlichkeit, deine Klassenzugehörigkeit und deinen moralischen Beitrag.</p>
       <p>Wenn ein Mensch diese erwartete kulturelle Abkürzung nicht liefern kann, entsteht sofortige Reibung. Das Nervensystem interpretiert diese soziale Abweichung als Bedrohung und schüttet Stresshormone aus, weil kulturelle Konditionierung uns lehrt, dass Nicht-Produktion sozialem Ausschluss gleichkommt.</p>
 
       <h4>Warum das Unbehagen der Kultur gehört, nicht dir</h4>
@@ -627,8 +628,8 @@ const essays = {
       <p>Die Verhaltensforschung zum Thema Knappheit zeigt, dass das ständige Kalkulieren engster Spielräume enorme Mengen kognitiver Bandbreite verschlingt. Wenn die Rechnung den tatsächlichen Lebensstandard kaum verändert – oder das wenige an Sicherheit zu destabilisieren droht –, ist Zögern kein Mangel an Antrieb, sondern eine rationale Antwort auf eine hochriskante Gleichung.</p>
 
       <h4>Was die Forschung zeigt</h4>
-      <p>In ihren wegweisenden Verhaltensstudien zur Knappheit (<em>Scarcity</em>, 2013; Mani et al., <em>Science</em>, 2013) sowie in Pamela Herds und Donald Moynihans Forschung zu <em>Administrative Burden</em> (2018) wurde nachgewiesen, dass ein Leben mit knappen finanziellen und administrativen Spielräumen die kognitive Bandbreite des Gehirns ähnlich stark belastet wie Schlafentzug oder Fieber.</p>
-      <p>Wenn jeder einzelne Euro akribisch einkalkuliert werden muss, wird dein Gehirn zu einer ununterbrochenen Hintergrundrechnung gezwungen. Hinzu kommt, dass in vielen modernen Sicherungssystemen die Aufnahme einer schlecht bezahlten oder prekären befristeten Arbeit sofortige bürokratische Komplikationen auslöst – Wegfall von Wohngeld, Neuberechnung von Leistungen, plötzliche Rückforderungen bei abweichenden Schätzungen und hohe Fahrtkosten –, was unterm Strich zu nahezu null finanziellem Mehrwert führt.</p>
+      <p>Verhaltensstudien zur Knappheit (<em>Scarcity</em>, 2013; Mani et al., <em>Science</em>, 2013) zeigen, dass ein Leben mit knappen finanziellen Spielräumen die kognitive Bandbreite messbar belastet – in Mani et al. (2013) vergleichbar mit einer durchwachten Nacht. Pamela Herd und Donald Moynihan (<em>Administrative Burden</em>, 2018) beschreiben die dazugehörigen Lern-, Befolgungs- und psychologischen Kosten von Verwaltung.</p>
+      <p>Wenn jeder einzelne Euro akribisch einkalkuliert werden muss, wird dein Gehirn zu einer ununterbrochenen Hintergrundrechnung gezwungen. Hinzu kommt, dass in vielen modernen Sicherungssystemen die Aufnahme einer schlecht bezahlten oder prekären befristeten Arbeit sofortige bürokratische Komplikationen auslöst – Anrechnung des Erwerbseinkommens auf die Leistung, Neuberechnung von Leistungen, plötzliche Rückforderungen bei abweichenden Schätzungen und hohe Fahrtkosten –, was unterm Strich zu nahezu null finanziellem Mehrwert führt.</p>
 
       <h4>Die Rationalität des Zögerns</h4>
       <p>Außenstehende missdeuten Zögern oft als Bequemlichkeit. In Wirklichkeit ist es hochkomplexes Risikomanagement. Warum sollte man berechenbare Stabilität und massiven Verwaltungsaufwand gegen einen erschöpfenden Job eintauschen, der einen genauso mittellos und völlig ausgelaugt zurücklässt?</p>
@@ -680,10 +681,10 @@ const essays = {
   'essay-8': {
     title: '8. Die Niedriglohn-Falle (Arbeiten für wenige Euro): Die rationale Ökonomie von Zeit und Überleben',
     body: `
-      <p>Wenn schlecht bezahlte Jobs kaum oder gar keinen finanziellen Vorteil gegenüber der Grundsicherung bieten, stehen Menschen vor einem harten ökonomischen Dilemma: sich in erschöpfender Arbeit für einen verschwindend geringen Nettogewinn aufzureiben oder die eigene Zeit zu bewahren, während man finanziell genauso prekär dasteht. Dieser Konflikt ist eine rationale ökonomische Kalkulation, kein Mangel an Fleiß.</p>
+      <p>Wenn schlecht bezahlte Jobs nach Abzug von Fahrt- und sonstigen Kosten oft nur einen geringen finanziellen Vorteil gegenüber der Grundsicherung bieten, stehen Menschen vor einem harten ökonomischen Dilemma: sich in erschöpfender Arbeit für einen verschwindend geringen Nettogewinn aufzureiben oder die eigene Zeit zu bewahren, während man finanziell genauso prekär dasteht. Dieser Konflikt ist eine rationale ökonomische Kalkulation, kein Mangel an Fleiß.</p>
 
       <h4>Was die Forschung zeigt</h4>
-      <p>Arbeitsökonomie, Verhaltensforschung (einschließlich Kahneman &amp; Tverskys Verlustaversion, 1979) sowie empirische Befunde zu Transferentzugsraten im Niedriglohnsektor zeigen übereinstimmend, dass Menschen Erwerbsarbeit anhand des Nettogrenznutzens bewerten – unter Einbeziehung von Pendelkosten, Arbeitskleidung, wegfallenden Leistungen, Kürzungen beim Wohngeld und körperlichem Verschleiß. Wenn die finanzielle Verbesserung einer 40-Stunden-Woche unter harten Bedingungen nach Abzug aller Kosten gegen null geht, bricht der wirtschaftliche Anreiz zusammen.</p>
+      <p>Arbeitsökonomie, Verhaltensforschung (einschließlich Kahneman &amp; Tverskys Verlustaversion, 1979) sowie empirische Befunde zu Transferentzugsraten im Niedriglohnsektor zeigen übereinstimmend, dass Menschen Erwerbsarbeit anhand des Nettogrenznutzens bewerten – unter Einbeziehung von Pendelkosten, Arbeitskleidung, wegfallenden Leistungen und körperlichem Verschleiß. Wenn die finanzielle Verbesserung einer 40-Stunden-Woche unter harten Bedingungen nach Abzug aller Kosten gegen null geht, bricht der wirtschaftliche Anreiz zusammen.</p>
       <p>Die Gesellschaft stellt dies oft als moralisches Versagen dar, doch die Verhaltenswissenschaft zeigt, dass es sich um glasklare, rationale Kalkulation handelt. Menschen wollen sinnvolle Arbeit; was sie ablehnen, ist Ausbeutung im Gewand einer Chance.</p>
 
       <h4>Deine ökonomische Klarheit würdigen</h4>
