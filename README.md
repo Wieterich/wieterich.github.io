@@ -8,9 +8,10 @@
 
 ## Inhalt
 
-- **Mechanismen des Systems (9 Essays):** Soziologische, psychologische, neurobiologische und verhaltensökonomische Perspektiven auf Entpersönlichung, Stigma rund um die Frage nach dem Beruf, die Angst vor dem Öffnen von Post, Knappheitsrechnung, erlernte Hilflosigkeit, Isolation, kognitive Belastung, die Niedriglohn-Falle und das Leben ohne finanziellen Puffer.
-- **Systemfallen & Double Binds (8 Analysen):** Praktische Aufschlüsselungen und Orientierungshilfen zu typischen Reibungspunkten im Leistungsbezug – u. a. EKS-Einkommensschätzungen, Vermittlungsbudget, Gesundheit vs. Verfügbarkeit, Kooperation vs. Autonomie, Ortsabwesenheit, Sanktionsspirale & Widerspruch (inkl. Eilrechtsschutz), Bedarfsgemeinschaft sowie Schonvermögen & Offenlegung.
-- **Ruhiger Raum (lokale Notizen):** Freiwilliger Bereich für eigene Gedanken mit lokalem `.txt`-Export (`wieder-ich-notizen.txt`) und sofortigem Löschen – die Eingaben bleiben ausschließlich im Arbeitsspeicher des Browsers und werden nicht dauerhaft gespeichert.
+- **Es geht nicht nur dir so (10 Essays):** Soziologische, psychologische und verhaltensökonomische Perspektiven auf Entpersönlichung, den Alltag unter Jobcenter-Bedingungen, das Leben ohne finanziellen Puffer, Knappheitsrechnung, Isolation, das Niedriglohn-Dilemma, das Nicht-Öffnen von Post, erlernte Hilflosigkeit, die Frage nach dem Beruf und die Nichtinanspruchnahme von Leistungen.
+- **Wo sich Regeln widersprechen (10 Dilemmata):** Erklärungen und praktische Tipps zu typischen Reibungspunkten im Leistungsbezug – u. a. EKS-Einkommensschätzungen, Vermittlungsbudget, Gesundheit vs. Verfügbarkeit, Kooperation vs. Autonomie, Ortsabwesenheit, Sanktionsspirale & Widerspruch, Bedarfsgemeinschaft, Schonvermögen, Wohnkosten und vorzeitige Rente.
+- **Unabhängige Hilfe:** „Kenne deine Rechte“, Einstiegshilfe und Anlaufstellen mit Kontaktdaten.
+- **Kontakt:** info@wieder-ich.com
 
 ---
 
@@ -24,7 +25,8 @@
 
 ### Contents
 
-- **Mechanisms of the System (9 essays):** Sociological, psychological, neurobiological and behavioural-economic perspectives on depersonalisation, stigma around the question of what you do for a living, the fear of opening mail, scarcity maths, learned helplessness, isolation, cognitive load, the low-wage trap and life without a financial buffer.
-- **System Traps & Double Binds (8 analyses):** Practical breakdowns and orientation on typical points of friction when receiving benefits – including EKS income estimates, the placement budget (Vermittlungsbudget), health vs. availability, cooperation vs. autonomy, local absence (Ortsabwesenheit), the sanction spiral & objections (including urgent legal relief), the joint household (Bedarfsgemeinschaft) and protected assets (Schonvermögen) & disclosure.
-- **Quiet Space (local notes):** A voluntary area for your own thoughts with local `.txt` export (`wieder-ich-notizen.txt` on the German page, `wieder-ich-notes.txt` on the English page) and instant deletion – entries stay only in the browser's working memory and are not stored permanently.
+- **It's not just you (10 essays):** Sociological, psychological and behavioural-economic perspectives on depersonalisation, life under Jobcenter conditions, life without a financial buffer, scarcity maths, isolation, the low-wage dilemma, not opening the mail, learned helplessness, the question of what you do for a living, and not claiming benefits.
+- **Where the rules clash (10 dilemmas):** Explanations and practical tips on typical points of friction when receiving benefits – including EKS income estimates, the placement budget (Vermittlungsbudget), health vs. availability, cooperation vs. autonomy, local absence (Ortsabwesenheit), the sanction spiral & objections, the joint household (Bedarfsgemeinschaft), protected assets (Schonvermögen), housing costs and early pension.
+- **Independent help:** "Know your rights", where to start, and support organisations with contact details.
+- **Contact:** info@wieder-ich.com
 - **Legal:** Impressum and Datenschutzerklärung are in German only (on the German page).

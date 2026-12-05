@@ -50,13 +50,26 @@ details{border-top:1px solid var(--line);padding:16px 0;scroll-margin-top:72px}s
 footer{border-top:1px solid var(--line);padding:28px 20px;color:var(--muted);font-size:.86rem;text-align:center}
 @media(max-width:680px){header{align-items:flex-start;flex-direction:column;gap:4px}.grid{grid-template-columns:1fr}.hero{padding-top:38px}.panel{padding:18px}.modal-content{padding:20px}}
 .lang-switch{font-size:.85rem;color:var(--muted);white-space:nowrap}.lang-switch a{color:var(--green);text-decoration:none;font-weight:600;padding:4px 6px;border-radius:8px}.lang-switch a[aria-current]{background:var(--sage)}
+
+.more-btn{display:block;margin:18px auto 0;background:transparent;color:var(--green);border:1px solid var(--green);border-radius:99px;padding:10px 20px;font-size:.92rem;font-weight:600}
+.more-btn:hover{background:var(--sage)}
+.grid.collapsed > .extra{display:none}
+.contact{font-size:.9rem;color:#3d4a44;margin-top:10px}
+.contact a,.tile p a{color:var(--green)}.contact a[href^="tel"]{white-space:nowrap}
+.start-list{margin:0;padding-left:20px}.start-list li{margin-bottom:10px;line-height:1.6}
+details.fold{border:0;border-top:1px solid var(--line);padding:18px 0 4px}details.fold summary{font:600 1.25rem/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--green)}details.fold[open] summary{margin-bottom:14px}
+details.fold.big{border-top:0;padding-top:0}details.fold.big summary{font:500 clamp(1.8rem,4vw,2.6rem)/1.15 Georgia,serif;letter-spacing:-.025em;color:var(--ink)}
+h2.h2-small{font:600 1.25rem/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;letter-spacing:0;color:var(--green);margin:0 0 6px}
+#books,#trust{padding:0;border-top:0}#trust{padding-bottom:28px}
+.help-item{border-top:1px solid var(--line);padding:16px 0}.help-item:first-child{border-top:0}.help-item h3{font-size:1.05rem;margin:0 0 6px}.help-item p{font-size:.95rem;color:#3d4a44;margin:0 0 6px}.help-item a{color:var(--green)}
+.closing{font:500 1.25rem/1.4 Georgia,serif;color:var(--green);margin:26px 0 0}
 </style>
 </head>
 <body>
 <header>
   <div>
     <div class="brand">WIEDER ICH</div>
-    <div class="tag">Eine Untersuchung darüber, was Bürokratie und Knappheit mit einem Menschen machen</div>
+    <div class="tag">Was Bürokratie und Knappheit mit einem Menschen machen.</div>
   </div>
   <div class="lang-switch" aria-label="Sprache"><a href="index.html" aria-current="true">DE</a> | <a href="en.html" lang="en" hreflang="en">EN</a></div>
 </header>
@@ -64,12 +77,11 @@ footer{border-top:1px solid var(--line);padding:28px 20px;color:var(--muted);fon
 <nav aria-label="Hauptnavigation">
   <div class="nav-links">
   <a href="#start">Start</a>
-  <a href="#mechanisms">Mechanismen des Systems</a>
-  <a href="#traps">Systemfallen &amp; Double Binds</a>
-  <a href="#space">Ruhiger Raum</a>
-  <a href="#books">Lesebegleiter</a>
+  <a href="#mechanisms">Es geht nicht nur dir so</a>
+  <a href="#traps">Wo sich Regeln widersprechen</a>
   <a href="#support">Unabhängige Hilfe</a>
-  <a href="#trust">Datenschutz &amp; Forschung</a>
+  <a href="#books">Bücher</a>
+  <a href="#trust">Datenschutz &amp; Quellen</a>
   </div>
   <a href="https://www.wetter.com" class="quick-exit" title="Sofort verlassen" onclick="window.location.replace(this.href); return false;">Schnellausstieg</a>
 </nav>
@@ -78,17 +90,17 @@ footer{border-top:1px solid var(--line);padding:28px 20px;color:var(--muted);fon
   <div class="hero" id="start">
     <h1>Du bist mehr als deine Fallakte.</h1>
     <p class="lead">Langzeitarbeitslosigkeit und bürokratische Abhängigkeit sind nicht bloß administrative Hürden. Sie verändern, wie du über dich selbst denkst, wie dein Nervensystem auf den Alltag reagiert und wie viel Raum noch bleibt, um einfach ein Mensch zu sein.</p>
-    <p>WIEDER ICH ist ein ruhiges, unabhängiges digitales Refugium. Es gibt hier keine Motivationsreden, keine Leistungsbewertungen, keine To-do-Listen und keinerlei Verbindung zu einer staatlichen Behörde.</p>
+    <p>WIEDER ICH ist ein kostenloses, unabhängiges digitales Angebot, das die psychologischen, sozialen und wirtschaftlichen Folgen von Langzeitarbeitslosigkeit, finanzieller Knappheit und bürokratischer Abhängigkeit beleuchtet. Es gibt hier keine Motivationsreden, keine Leistungsbewertungen, keine To-do-Listen und keinerlei Verbindung zu einer staatlichen Behörde.</p>
   </div>
 
   <section id="mechanisms">
     <div class="section-intro">
       <div class="eyebrow">Direkte Erklärungen &amp; Evidenz</div>
-      <h2>Mechanismen des Systems</h2>
+      <h2>Es geht nicht nur dir so</h2>
       <p>Du weißt bereits, wie sich diese Erfahrungen anfühlen. Unten findest du einen direkten Blick auf die psychologischen, soziologischen und ökonomischen Mechanismen dahinter. Klicke auf eine beliebige Karte, um einen vertiefenden, forschungsbasierten Essay zu dieser Erfahrung zu lesen.</p>
     </div>
 
-    <div class="grid">
+    <div class="grid" data-limit="4">
       <button class="tile" onclick="openModal('essay-1')">
         <div>
           <div class="tile-header"><span class="pill">Anerkennung</span></div>
@@ -98,20 +110,20 @@ footer{border-top:1px solid var(--line);padding:28px 20px;color:var(--muted);fon
         <span class="explore-hint">Forschungs-Essay lesen &rarr;</span>
       </button>
 
-      <button class="tile" onclick="openModal('essay-2')">
+      <button class="tile" onclick="openModal('essay-7')">
         <div>
-          <div class="tile-header"><span class="pill">Soziale Normen</span></div>
-          <h3>2. „Und, was machst du beruflich?“</h3>
-          <p>Keine Standardantwort parat zu haben, löst eine unmittelbare soziale Bedrohungsreaktion aus. Das Unbehagen rührt von der unausgesprochenen kulturellen Regel her, die eine Berufsbezeichnung mit dem Recht eines Menschen gleichsetzt, Raum einzunehmen.</p>
+          <div class="tile-header"><span class="pill">Kognitive Last</span></div>
+          <h3>2. Wenn das Jobcenter dein ganzes Leben bestimmt</h3>
+          <p>Die Forschung zur kognitiven Belastung zeigt: Wenn Überleben und Regelkonformität jeden Tag den Vordergrund des Geistes einnehmen, wird die Kapazität des Gehirns für Neugier, Kreativität oder langfristiges Denken verdrängt. In ständiger administrativer Alarmbereitschaft zu leben, lässt kaum Bandbreite für irgendetwas außerhalb des Systems.</p>
         </div>
         <span class="explore-hint">Forschungs-Essay lesen &rarr;</span>
       </button>
 
-      <button class="tile" onclick="openModal('essay-3')">
+      <button class="tile" onclick="openModal('essay-9')">
         <div>
-          <div class="tile-header"><span class="pill">Nervensystem</span></div>
-          <h3>3. Post nicht öffnen können</h3>
-          <p>In der Stresspsychologie konditioniert eine unvorhersehbare Bedrohung, die sich nicht leicht kontrollieren lässt, das Nervensystem darauf zu reagieren, noch bevor man weiß, was im Umschlag steckt. Den Brief beiseitezulegen ist ein Vermeidungsreflex – das Nervensystem blockiert vorübergehend eine erwartete Überlastung, wenn die mentalen Reserven bereits erschöpft sind.</p>
+          <div class="tile-header"><span class="pill">Null-Puffer-Realität</span></div>
+          <h3>3. Die Hochseil-Realität (Null Spielraum für Fehler)</h3>
+          <p>Für Menschen mit finanziellen Rücklagen oder Sicherheitsnetzen ist ein Fehler, eine verpasste Frist oder ein gescheitertes Vorstellungsgespräch eine Unannehmlichkeit – eine vorübergehende Bodenwelle. In einem Prekaritätssystem hingegen sind die finanziellen und administrativen Strafen asymmetrisch: Ein einziger Fehltritt kann sofort eine existenzielle Krise auslösen. Ein Leben ohne Puffer lässt wenig Raum zum Abschalten – ständig wachsam zu bleiben, ist eine nachvollziehbare Reaktion.</p>
         </div>
         <span class="explore-hint">Forschungs-Essay lesen &rarr;</span>
       </button>
@@ -125,29 +137,11 @@ footer{border-top:1px solid var(--line);padding:28px 20px;color:var(--muted);fon
         <span class="explore-hint">Forschungs-Essay lesen &rarr;</span>
       </button>
 
-      <button class="tile" onclick="openModal('essay-5')">
-        <div>
-          <div class="tile-header"><span class="pill">Selbstwirksamkeit</span></div>
-          <h3>5. Jahre voller Bewerbungen und Absagen</h3>
-          <p>Wenn anhaltende Anstrengung dauerhaft kein vorhersehbares Ergebnis bringt, führt dies in der Psychologie zur erlernten Hilflosigkeit – einem Zustand, in dem das Gehirn die Motivation herunterfährt, um Energie vor vergeblicher Mühe zu sparen. Schließlich wird äußere Ablehnung verinnerlicht und untergräbt das grundlegende Gefühl der Selbstwirksamkeit.</p>
-        </div>
-        <span class="explore-hint">Forschungs-Essay lesen &rarr;</span>
-      </button>
-
       <button class="tile" onclick="openModal('essay-6')">
         <div>
           <div class="tile-header"><span class="pill">Stigma &amp; Isolation</span></div>
-          <h3>6. Isolation</h3>
+          <h3>5. Isolation</h3>
           <p>Langzeitarbeitslosigkeit verengt unmerklich die soziale Welt eines Menschen – sowohl weil Teilhabe Geld kostet als auch weil unsere Kultur Erwerbslosigkeit stark stigmatisiert. Soziologen beobachten, dass stigmatisierte Erfahrungen oft zur Selbstisolation führen: Menschen ziehen sich zurück, um ungebetenen Ratschlägen, subtilen Vergleichen oder ständigen Erklärungen aus dem Weg zu gehen.</p>
-        </div>
-        <span class="explore-hint">Forschungs-Essay lesen &rarr;</span>
-      </button>
-
-      <button class="tile" onclick="openModal('essay-7')">
-        <div>
-          <div class="tile-header"><span class="pill">Kognitive Last</span></div>
-          <h3>7. Wenn das Jobcenter dein ganzes Leben bestimmt</h3>
-          <p>Die Forschung zur kognitiven Belastung zeigt: Wenn Überleben und Regelkonformität jeden Tag den Vordergrund des Geistes einnehmen, wird die Kapazität des Gehirns für Neugier, Kreativität oder langfristiges Denken verdrängt. In ständiger administrativer Alarmbereitschaft zu leben, lässt kaum Bandbreite für irgendetwas außerhalb des Systems.</p>
         </div>
         <span class="explore-hint">Forschungs-Essay lesen &rarr;</span>
       </button>
@@ -155,17 +149,44 @@ footer{border-top:1px solid var(--line);padding:28px 20px;color:var(--muted);fon
       <button class="tile" onclick="openModal('essay-8')">
         <div>
           <div class="tile-header"><span class="pill">Sicherheit &amp; Ökonomie</span></div>
-          <h3>8. Die Niedriglohn-Falle (Arbeiten für wenige Euro)</h3>
+          <h3>6. Das Niedriglohn-Dilemma (Arbeiten für wenige Euro)</h3>
           <p>Wenn schlecht bezahlte Jobs nach Abzug von Fahrt- und sonstigen Kosten oft nur einen geringen finanziellen Vorteil gegenüber der Grundsicherung bieten, stehen Menschen vor einem harten ökonomischen Dilemma: sich in erschöpfender Arbeit für einen verschwindend geringen Nettogewinn aufzureiben oder die eigene Zeit zu bewahren, während man finanziell genauso prekär dasteht. Dieser Konflikt ist eine rationale ökonomische Kalkulation, kein Mangel an Fleiß.</p>
         </div>
         <span class="explore-hint">Forschungs-Essay lesen &rarr;</span>
       </button>
 
-      <button class="tile" style="grid-column: 1 / -1;" onclick="openModal('essay-9')">
+      <button class="tile" onclick="openModal('essay-3')">
         <div>
-          <div class="tile-header"><span class="pill">Null-Puffer-Realität</span></div>
-          <h3>9. Die Hochseil-Realität (Null Spielraum für Fehler)</h3>
-          <p>Für Menschen mit finanziellen Rücklagen oder Sicherheitsnetzen ist ein Fehler, eine verpasste Frist oder ein gescheitertes Vorstellungsgespräch eine Unannehmlichkeit – eine vorübergehende Bodenwelle. In einem Prekaritätssystem hingegen sind die finanziellen und administrativen Strafen asymmetrisch: Ein einziger Fehltritt kann sofort eine existenzielle Krise auslösen. Die Knappheitsforschung zeigt, dass ein Leben ohne Sicherheitsnetz zu chronischer Hypervigilanz zwingt, weil jede Routineentscheidung maximale Risiken birgt.</p>
+          <div class="tile-header"><span class="pill">Stress &amp; Vermeidung</span></div>
+          <h3>7. Post nicht öffnen können</h3>
+          <p>Ein behördlicher Brief kann mehr bedeuten als eine Information: eine Frist, eine Forderung, möglichen Geldverlust. Ihn beiseitezulegen kann einen Moment der Erleichterung bringen – während die Ungewissheit weiter wächst. Das ist weder Faulheit noch Gleichgültigkeit.</p>
+        </div>
+        <span class="explore-hint">Forschungs-Essay lesen &rarr;</span>
+      </button>
+
+      <button class="tile" onclick="openModal('essay-5')">
+        <div>
+          <div class="tile-header"><span class="pill">Selbstwirksamkeit</span></div>
+          <h3>8. Jahre voller Bewerbungen und Absagen</h3>
+          <p>Wenn anhaltende Anstrengung dauerhaft kein vorhersehbares Ergebnis bringt, nennt die Psychologie die Folge erlernte Hilflosigkeit – einen Zustand, in dem die Motivation sinkt, nachdem Anstrengung wiederholt keinen Unterschied zu machen scheint. Schließlich wird äußere Ablehnung verinnerlicht und untergräbt das grundlegende Gefühl der Selbstwirksamkeit.</p>
+        </div>
+        <span class="explore-hint">Forschungs-Essay lesen &rarr;</span>
+      </button>
+
+      <button class="tile" onclick="openModal('essay-2')">
+        <div>
+          <div class="tile-header"><span class="pill">Soziale Normen</span></div>
+          <h3>9. „Und, was machst du beruflich?“</h3>
+          <p>Keine Standardantwort parat zu haben, kann sich wie eine soziale Bedrohung anfühlen. Das Unbehagen rührt von der unausgesprochenen kulturellen Regel her, die eine Berufsbezeichnung mit dem Recht eines Menschen gleichsetzt, Raum einzunehmen.</p>
+        </div>
+        <span class="explore-hint">Forschungs-Essay lesen &rarr;</span>
+      </button>
+
+      <button class="tile" onclick="openModal('essay-10')">
+        <div>
+          <div class="tile-header"><span class="pill">Verdeckte Armut</span></div>
+          <h3>10. Nicht beantragen, was dir zusteht</h3>
+          <p>Viele Menschen, die Anspruch auf Unterstützung haben, stellen nie einen Antrag. Die Forschung nennt fehlendes Wissen, geringe Beträge, Stigma und komplizierte Verfahren als Gründe. Zurückhaltung ist eine häufige Reaktion auf Scham und Papierkram – kein persönliches Versagen.</p>
         </div>
         <span class="explore-hint">Forschungs-Essay lesen &rarr;</span>
       </button>
@@ -188,115 +209,239 @@ footer{border-top:1px solid var(--line);padding:28px 20px;color:var(--muted);fon
   <section id="traps">
     <div class="section-intro">
       <div class="eyebrow">Das System entschlüsseln</div>
-      <h2>Systemfallen &amp; Double Binds</h2>
-      <p>Wenn du jemals das Gefühl hattest, dass sich die Regeln absichtlich widersprechen oder du zum Scheitern verurteilt bist, egal was du tust, bildest du dir das nicht ein. Hier ist ein Blick auf die strukturellen Fallen im System – und wie man sie navigiert. Klicke auf eine Falle, um die psychologische Analyse und konkrete Handlungsstrategie zu lesen.</p>
+      <h2>Wo sich Regeln widersprechen</h2>
+      <p>Wenn du jemals das Gefühl hattest, dass sich die Regeln widersprechen oder jede Möglichkeit ein Risiko birgt, bildest du dir das nicht ein. Manche Regeln ziehen in verschiedene Richtungen – die Situationen unten zeigen, wo. Klicke auf eine, um zu lesen, woran das liegt – mit einigen praktischen Tipps.</p>
       <p class="small"><em>Allgemeine Information, keine Rechtsberatung im Einzelfall. Rechtsstand: 1. Juli 2026.</em></p>
     </div>
 
-    <div class="grid">
+    <div class="grid" data-limit="4">
       <button class="tile" onclick="openModal('trap-1')">
         <div>
-          <div class="tile-header"><span class="pill">EKS-Falle</span></div>
-          <h3>1. Die EKS-Falle (Einkommensschätzungen)</h3>
-          <p>Du musst Einnahmen aus selbstständiger Tätigkeit 6 Monate im Voraus schätzen. Zu hoch geschätzt bekommst du vorerst weniger Geld – die Differenz wird erst nach der abschließenden Entscheidung nachgezahlt. Zu niedrig geschätzt verlangt das Jobcenter nach Ende des Bewilligungszeitraums zu viel gezahltes Geld zurück.</p>
+          <div class="tile-header"><span class="pill">EKS-Dilemma</span></div>
+          <h3>1. Das EKS-Dilemma (Einkommensschätzungen)</h3>
+          <p>Du musst Einnahmen aus selbstständiger Tätigkeit im Voraus schätzen – meist für 6 Monate. Zu hoch geschätzt bekommst du vorerst weniger – die Differenz wird erst nach der abschließenden Entscheidung nachgezahlt. Zu niedrig geschätzt fordert das Jobcenter die Überzahlung nach der abschließenden Entscheidung zurück.</p>
         </div>
-        <span class="explore-hint">Dekodierungsstrategie lesen &rarr;</span>
+        <span class="explore-hint">Weiterlesen &rarr;</span>
       </button>
 
       <button class="tile" onclick="openModal('trap-2')">
         <div>
-          <div class="tile-header"><span class="pill">VM-Falle</span></div>
-          <h3>2. Die Vermittlungsbudget-Falle (VM)</h3>
-          <p>Du musst dich aktiv bewerben, aber alle Reise- oder Bewerbungskosten müssen beantragt werden, bevor sie entstehen – ein formloser Antrag genügt, wird aber bei spontanen Vorstellungsgesprächen leicht vergessen.</p>
+          <div class="tile-header"><span class="pill">VM-Dilemma</span></div>
+          <h3>2. Das Vermittlungsbudget-Dilemma (VM)</h3>
+          <p>Du musst dich aktiv bewerben, aber alle Reise- oder Bewerbungskosten müssen beantragt werden, bevor sie entstehen – das wird bei kurzfristigen Vorstellungsgesprächen leicht übersehen.</p>
         </div>
-        <span class="explore-hint">Dekodierungsstrategie lesen &rarr;</span>
+        <span class="explore-hint">Weiterlesen &rarr;</span>
       </button>
 
       <button class="tile" onclick="openModal('trap-3')">
         <div>
           <div class="tile-header"><span class="pill">Double Bind</span></div>
-          <h3>3. Die Gesundheits- vs. Verfügbarkeits-Falle</h3>
-          <p>Volle Arbeitsfähigkeit anzugeben drängt dich in unpassende Jobs; gesundheitliche Grenzen zu nennen löst langwierige Gutachten und bürokratische Schwebezustände aus.</p>
+          <h3>3. Das Gesundheits- vs. Verfügbarkeits-Dilemma</h3>
+          <p>Volle Arbeitsfähigkeit anzugeben kann dich in unpassende Jobs drängen; gesundheitliche Grenzen zu nennen kann zu langwierigen Begutachtungen führen.</p>
         </div>
-        <span class="explore-hint">Dekodierungsstrategie lesen &rarr;</span>
+        <span class="explore-hint">Weiterlesen &rarr;</span>
       </button>
 
       <button class="tile" onclick="openModal('trap-4')">
         <div>
           <div class="tile-header"><span class="pill">Double Bind</span></div>
-          <h3>4. Die Kooperations- vs. Autonomie-Falle</h3>
-          <p>Verlangt absolute Fügsamkeit bei jeder Vorgabe. Willkürliche Maßnahmen zu befolgen raubt kognitive Energie, während Widerstand sofortige Sanktionen nach sich zieht.</p>
+          <h3>4. Das Kooperations- vs. Autonomie-Dilemma</h3>
+          <p>Das System erwartet Mitwirkung bei jeder Vorgabe. Maßnahmen zu befolgen, die sich sinnlos anfühlen, kostet Kraft, während eine Weigerung ohne wichtigen Grund zu Leistungskürzungen führen kann.</p>
         </div>
-        <span class="explore-hint">Dekodierungsstrategie lesen &rarr;</span>
+        <span class="explore-hint">Weiterlesen &rarr;</span>
       </button>
 
       <button class="tile" onclick="openModal('trap-5')">
         <div>
-          <div class="tile-header"><span class="pill">OAW-Falle</span></div>
-          <h3>5. Die Ortsabwesenheits-Falle (OAW)</h3>
-          <p>Für Reisen oder Familienbesuche ist eine vorherige Genehmigung erforderlich. Ohne Erlaubnis wegzufahren riskiert den sofortigen Leistungsentzug und Rückforderungen.</p>
+          <div class="tile-header"><span class="pill">OAW-Dilemma</span></div>
+          <h3>5. Das Ortsabwesenheits-Dilemma (OAW)</h3>
+          <p>Für Reisen oder Familienbesuche ist eine vorherige Zustimmung erforderlich. Wer ohne Zustimmung wegfährt, verliert für die Zeit der Abwesenheit den Leistungsanspruch.</p>
         </div>
-        <span class="explore-hint">Dekodierungsstrategie lesen &rarr;</span>
+        <span class="explore-hint">Weiterlesen &rarr;</span>
       </button>
 
       <button class="tile" onclick="openModal('trap-6')">
         <div>
           <div class="tile-header"><span class="pill">Sanktionsspirale</span></div>
-          <h3>6. Die Sanktionsspirale &amp; Widerspruchs-Falle</h3>
-          <p>Ein Widerspruch setzt Leistungskürzungen nicht automatisch aus – was Menschen aus akuter finanzieller Not heraus zur Kapitulation zwingt.</p>
+          <h3>6. Die Sanktionsspirale &amp; das Widerspruchs-Dilemma</h3>
+          <p>Ein Widerspruch setzt Leistungskürzungen nicht automatisch aus – was Menschen in akuter finanzieller Not dazu bringen kann, nachzugeben.</p>
         </div>
-        <span class="explore-hint">Dekodierungsstrategie lesen &rarr;</span>
+        <span class="explore-hint">Weiterlesen &rarr;</span>
       </button>
 
       <button class="tile" onclick="openModal('trap-7')">
         <div>
           <div class="tile-header"><span class="pill">Haushalt</span></div>
-          <h3>7. Die Bedarfsgemeinschafts-Falle</h3>
-          <p>Wer mit einer Partnerin oder einem Partner zusammenlebt, dem kann schnell eine Bedarfsgemeinschaft unterstellt werden – mit Offenlegung fremder Finanzen. Eine reine Wohngemeinschaft ist keine Bedarfsgemeinschaft.</p>
+          <h3>7. Das Bedarfsgemeinschafts-Dilemma</h3>
+          <p>Wenn du mit einer Partnerin oder einem Partner zusammenlebst, kann eine Bedarfsgemeinschaft angenommen werden – zum Beispiel nach mehr als einem Jahr Zusammenleben –, und dann zählen auch deren Einkommen und Vermögen. Eine reine Wohngemeinschaft ist keine Bedarfsgemeinschaft.</p>
         </div>
-        <span class="explore-hint">Dekodierungsstrategie lesen &rarr;</span>
+        <span class="explore-hint">Weiterlesen &rarr;</span>
       </button>
 
       <button class="tile" onclick="openModal('trap-8')">
         <div>
           <div class="tile-header"><span class="pill">Vermögensprüfung</span></div>
-          <h3>8. Die Schonvermögens- &amp; Offenlegungs-Falle</h3>
-          <p>Nachzuweisen, dass bescheidene Ersparnisse unter den Freibeträgen liegen, erfordert lückenlose historische Kontoauszüge unter Generalverdacht.</p>
+          <h3>8. Das Schonvermögens- &amp; Offenlegungs-Dilemma</h3>
+          <p>Nachzuweisen, dass bescheidene Ersparnisse unter den Freibeträgen liegen, erfordert Kontoauszüge, meist der letzten 3 Monate – was sich wie ein Generalverdacht anfühlen kann.</p>
         </div>
-        <span class="explore-hint">Dekodierungsstrategie lesen &rarr;</span>
+        <span class="explore-hint">Weiterlesen &rarr;</span>
+      </button>
+
+      <button class="tile" onclick="openModal('trap-9')">
+        <div>
+          <div class="tile-header"><span class="pill">Wohnkosten</span></div>
+          <h3>9. Das Wohnkosten-Dilemma (Kosten der Unterkunft)</h3>
+          <p>Im ersten Jahr wird deine tatsächliche Miete in der Regel übernommen. Danach muss eine Wohnung, die als zu teuer gilt, günstiger werden – oft innerhalb von sechs Monaten –, auch wenn günstigere Wohnungen schwer zu finden sind.</p>
+        </div>
+        <span class="explore-hint">Weiterlesen &rarr;</span>
+      </button>
+
+      <button class="tile" onclick="openModal('trap-10')">
+        <div>
+          <div class="tile-header"><span class="pill">Frühe Rente</span></div>
+          <h3>10. Das Frührenten-Dilemma (vorrangige Leistungen)</h3>
+          <p>Das Jobcenter kann verlangen, dass du zuerst andere Leistungen beantragst. Nach geltendem Recht kann dazu ab Januar 2027 wieder eine vorzeitige Altersrente ab 63 gehören – dauerhaft gekürzt um 0,3 % für jeden Monat des früheren Bezugs. Die Bundesregierung hat angekündigt, das abzuschaffen, doch das Gesetz ist noch nicht geändert (Stand: 5. Dezember 2026).</p>
+        </div>
+        <span class="explore-hint">Weiterlesen &rarr;</span>
       </button>
     </div>
   </section>
 
-  <section id="space">
+  <section id="support">
     <div class="section-intro">
-      <div class="eyebrow">Vollkommen freiwillig</div>
-      <h2>Ein ruhiger Raum für deine Notizen</h2>
-      <p>Manchmal hilft es, Dinge einfach aufzuschreiben, um sie von der Seele zu bekommen.</p>
+      <div class="eyebrow">Unabhängige Unterstützungsnetzwerke</div>
+      <h2>Wo du empathische, nicht-strafende Hilfe findest</h2>
+      <p>Du musst dich nicht allein durch das System kämpfen. Unten findest du vertrauenswürdige, unabhängige Organisationen, Beratungsnetzwerke und Rechtshilfe-Initiativen, die außerhalb der staatlichen Jobcenter agieren und deine Rechte und Würde in den Mittelpunkt stellen.</p>
     </div>
 
-    <div class="panel">
-      <label for="thought" class="small">Deine Gedanken (bleiben auf deinem Gerät)</label>
-      <textarea id="thought" autocomplete="off" placeholder="Schreib auf, was dir auf dem Herzen liegt, oder lass dieses Feld einfach komplett leer..."></textarea>
-      <div class="actions">
-        <button class="btn" id="saveTxt">Gedanken als .txt-Datei auf meinem Gerät speichern</button>
-        <button class="btn secondary" id="clearAll">Alles löschen</button>
+    <details class="fold">
+      <summary>Kenne deine Rechte</summary>
+      <p class="small"><em>Allgemeine Information, keine Rechtsberatung im Einzelfall. Rechtsstand: 5. Dezember 2026.</em></p>
+      <ul class="start-list">
+        <li><strong>Hilfe bei den Kosten für eine Anwältin oder einen Anwalt (Beratungshilfe, Beratungshilfegesetz):</strong> Bei geringem Einkommen kannst du Beratungshilfe für Beratung und Vertretung außerhalb eines Gerichtsverfahrens beantragen – in allen Rechtsgebieten, auch im Sozialrecht. Den Antrag stellst du beim Amtsgericht an deinem Wohnort, oder du gehst direkt zu einer Anwältin oder einem Anwalt deiner Wahl und fragst danach; dann muss der Antrag innerhalb von 4 Wochen nach Beginn der Beratung beim Gericht eingehen. Die Anwältin oder der Anwalt darf von dir eine Gebühr von 15 € verlangen. Die offizielle <a href="https://service.justiz.de/beratungshilfe" style="color:var(--green)">Justiz-Serviceseite</a> bietet einen Berechtigungscheck und eine Schritt-für-Schritt-Hilfe für das Formular.</li>
+        <li><strong>Eine Begleitperson mitbringen (§ 13 Abs. 4 SGB X):</strong> Du darfst zu Gesprächen und Terminen einen Beistand mitbringen. Was dieser sagt, gilt als von dir gesagt, wenn du nicht sofort widersprichst.</li>
+        <li><strong>Deine Akte einsehen (§ 25 SGB X):</strong> Die Behörde muss dir Einsicht in die Akten zu deinem Verfahren gewähren, soweit du sie zur Wahrung deiner rechtlichen Interessen brauchst. Du kannst dir selbst Kopien machen oder Ablichtungen verlangen.</li>
+        <li><strong>Dein Antrag gilt ab dem Monatsersten (§ 37 Abs. 2 SGB II):</strong> Für Zeiten vor der Antragstellung gibt es keine Leistungen, aber ein Antrag auf Leistungen zum Lebensunterhalt wirkt auf den Ersten des Monats zurück, in dem du ihn stellst. Warte nicht bis zum nächsten Monat.</li>
+        <li><strong>Auch die falsche Stelle zählt (§ 16 SGB I):</strong> Gibst du einen Antrag bei einem nicht zuständigen Leistungsträger, bei deiner Gemeinde oder bei einer amtlichen Vertretung Deutschlands im Ausland ab, muss er unverzüglich weitergeleitet werden und gilt als an dem Tag gestellt, an dem er dort zuerst einging. Behörden müssen dir außerdem helfen, einen klaren und vollständigen Antrag zu stellen.</li>
+        <li><strong>Recht auf Beratung (§ 14 SGB I):</strong> Jeder hat Anspruch auf Beratung über seine Rechte und Pflichten nach dem Sozialgesetzbuch. Zuständig für die Beratung ist der Leistungsträger, der für deine Leistung zuständig ist – beim Grundsicherungsgeld dein Jobcenter. Du kannst danach fragen.<br><em>Tipp (keine gesetzliche Pflicht): Bitte schriftlich um Beratung, damit Frage und Antwort festgehalten sind.</em></li>
+        <li><strong>Vorschuss, wenn eine Entscheidung dauert (§ 42 SGB I):</strong> Hast du dem Grunde nach Anspruch, dauert die Berechnung der Höhe aber voraussichtlich länger, kannst du einen Vorschuss beantragen. Wenn du ihn beantragst, muss er gezahlt werden – spätestens ab einem Kalendermonat nach Eingang deines Antrags.</li>
+        <li><strong>Widerspruchsfristen (§ 84 und § 66 SGG):</strong> Ein Widerspruch muss innerhalb eines Monats nach Bekanntgabe des Bescheids eingelegt werden. Wenn der Bescheid nicht oder falsch erklärt hat, wie und wo du widersprechen kannst, hast du ein Jahr Zeit.</li>
+        <li><strong>Alte Bescheide können überprüft werden (§ 44 SGB X mit § 40 SGB II):</strong> Du kannst auch nach Ablauf der Widerspruchsfrist verlangen, dass ein früherer Bescheid überprüft wird (Überprüfungsantrag). Bei Jobcenter-Leistungen sind Nachzahlungen auf ein Jahr begrenzt.</li>
+        <li><strong>Wenn nichts passiert (§ 88 SGG):</strong> Ist über einen Antrag ohne zureichenden Grund nach sechs Monaten nicht entschieden, kannst du die Behörde beim Sozialgericht verklagen (Untätigkeitsklage). Bei einem Widerspruch beträgt die Frist drei Monate.</li>
+        <li><strong>Eilhilfe vom Gericht (§ 86b SGG):</strong> Das Sozialgericht kann eine einstweilige Anordnung erlassen, wenn Abwarten deine Rechte vereiteln oder wesentlich erschweren würde. Das kannst du schon vor einer Klage beantragen.</li>
+        <li><strong>Das Sozialgericht ist kostenfrei (§ 183 SGG):</strong> Für Leistungsempfänger:innen sind Verfahren vor den Sozialgerichten frei von Gerichtskosten.</li>
+        <li><strong>Kontoauszüge – manches darfst du schwärzen (Bundessozialgericht, B 14 AS 45/07 R):</strong> Das Jobcenter kann deine Kontoauszüge verlangen. Bei Ausgaben darfst du den Empfänger schwärzen, wo er sensible Informationen verraten würde – zum Beispiel Zahlungen an Gewerkschaften, Parteien oder Religionsgemeinschaften. Die Beträge müssen sichtbar bleiben.</li>
+      </ul>
+    </details>
+    <details class="fold">
+      <summary>Wenn du nicht weißt, wo du anfangen sollst</summary>
+      <ul class="start-list">
+        <li><strong>Sanktion vom Jobcenter oder fehlendes Geld:</strong> Fang bei Sanktionsfrei an – schildere deine Situation kurz per E-Mail und frag, ob Unterstützung möglich ist.</li>
+        <li><strong>Du möchtest andere treffen und Solidarität finden:</strong> Finde über das KOS-Verzeichnis eine Erwerbsloseninitiative in deiner Nähe.</li>
+        <li><strong>Du brauchst sozialrechtliche Beratung oder Vertretung:</strong> Wende dich an deinen VdK-Landesverband und prüfe die Bedingungen der Mitgliedschaft.</li>
+        <li><strong>Überall in Deutschland, kurze Fragen zu Leistungen oder einem Jobcenter-Brief:</strong> Ruf die bundesweite Telefonberatung von Tacheles an, donnerstags 14–17 Uhr.</li>
+        <li><strong>In Berlin, Hilfe bei Jobcenter-Unterlagen oder Bescheiden:</strong> Ruf das BALZ in den Beratungszeiten an oder nutze die Online-Beratung.</li>
+        <li><strong>Schulden oder finanzieller Druck:</strong> Finde eine anerkannte Schuldnerberatung in deiner Nähe über einen gemeinnützigen Träger, das <a href="https://www.meine-schulden.de/beratungsstellen" style="color:var(--green)">Verzeichnis der Schuldnerberatungsstellen</a> oder den <a href="https://www.destatis.de/DE/Service/Statistik-Visualisiert/schuldnerberatungsatlas.html" style="color:var(--green)">Schuldnerberatungsatlas</a> des Statistischen Bundesamts. Die Kosten sind nicht überall gleich geregelt – frag vorher nach Gebühren.</li>
+        <li><strong>Wohnungsverlust, Räumung oder kein Schlafplatz:</strong> Der <a href="https://www.woundwie.de/" style="color:var(--green)">Hilfefinder Wo+Wie</a> zeigt kostenlose Hilfe- und Beratungsangebote in deiner Nähe – ohne Registrierung und ohne persönliche Daten.</li>
+        <li><strong>Du weißt nicht, welche Unterstützung passt:</strong> Fang bei einer Sozialberatung vor Ort an (Suche über <a href="https://www.sozialportal.net/" style="color:var(--green)">sozialportal.net</a> oder die Postleitzahlsuche der Caritas) und lass dich an die richtige Fachstelle weitervermitteln.</li>
+      </ul>
+    </details>
+
+    <div style="height:24px"></div>
+    <div class="grid">
+      <div class="tile" style="cursor:default">
+        <div>
+          <h3>Tacheles e.V.</h3>
+          <p>Eine der bekanntesten unabhängigen Interessenvertretungen für Sozialrecht in Deutschland. Bietet umfangreiche Online-Datenbanken, Rechtsprechungsübersichten und Leitfäden für Menschen im SGB-II-Leistungsbezug (Grundsicherungsgeld, ehemals Bürgergeld).</p>
+          <p class="contact">Bundesweite Telefonberatung: <a href="tel:+49202318441">0202 31 84 41</a>, donnerstags 14–17 Uhr (nicht an Feiertagen und während Betriebsschließungen). Für ausführlichere Hilfe werden Menschen außerhalb Wuppertals an eine Beratungsstelle vor Ort oder an eine Anwältin oder einen Anwalt verwiesen.<br>E-Mail: <a href="mailto:info@tacheles-sozialhilfe.org">info@tacheles-sozialhilfe.org</a> · Rudolfstr. 125, 42285 Wuppertal</p>
+          <p><a href="https://tacheles-sozialhilfe.org/" style="color:var(--green)">tacheles-sozialhilfe.org</a></p>
+        </div>
       </div>
-      <p class="small" style="margin-top:12px">Ein Klick auf „Speichern“ erzeugt eine Textdatei direkt auf deinem Gerät, damit du deine Notizen aufbewahren kannst. Du kannst das Feld jederzeit leeren; eine bereits gespeicherte Datei löschst du selbst auf deinem Gerät.</p>
+      <div class="tile" style="cursor:default">
+        <div>
+          <h3>Sanktionsfrei e.V.</h3>
+          <p>Ein unabhängiger gemeinnütziger Verein, der Menschen bei Sanktionen und fehlenden Leistungen des Jobcenters unterstützt. Seine Anwältinnen und Anwälte können kostenlos dazu beraten, wie man gegen Sanktionen vorgeht, und in geeigneten Fällen kann ein spendenfinanzierter Solidartopf die Lücke eine Zeit lang überbrücken. Der Topf ist begrenzt, es gibt keinen Rechtsanspruch darauf, und wenn du deinen Fall gewinnst, zahlst du das Geld zurück, damit andere unterstützt werden können.</p>
+          <p class="contact">E-Mail: <a href="mailto:info@sanktionsfrei.de">info@sanktionsfrei.de</a><br>Keine telefonische oder persönliche Beratung – Kontakt schriftlich.</p>
+          <p><a href="https://sanktionsfrei.de/">sanktionsfrei.de</a></p>
+        </div>
+      </div>
     </div>
 
-    <div class="panel green" style="margin-top:24px;">
-      <h3 style="margin-top:0;color:var(--green)">Privacy by Design</h3>
-      <p style="margin-bottom:0">Keine Behörde sieht das hier. Was du auf dieser Seite tippst, wird nicht an einen Server gesendet und von dieser Seite nicht gespeichert. Es gibt keine Datenbank und kein Tracking. Beim Aufruf der Seite verarbeitet der Hosting-Anbieter GitHub technisch notwendige Verbindungsdaten (siehe Datenschutzerklärung). Wenn du dich mit einem Blatt Papier und einem Stift sicherer fühlst – oder deine Gedanken lieber ganz für dich behältst, ohne ein Wort zu schreiben –, ist das genauso willkommen.</p>
-    </div>
+    <details class="fold" style="margin-top:22px">
+      <summary>Weitere Anlaufstellen (8)</summary>
+      <div class="grid" style="margin-top:14px">
+      <div class="tile" style="cursor:default">
+        <div>
+          <h3>Lokale Erwerbsloseninitiativen</h3>
+          <p>Solidarische Selbsthilfegruppen in vielen deutschen Städten, die kostenfreie Beratung und Begleitung zu Jobcenter-Terminen (<em>Beistand nach § 13 SGB X</em>) anbieten.</p>
+          <p class="contact">Keine zentrale bundesweite Anlaufstelle – die Gruppen arbeiten vor Ort. Eine in deiner Nähe findest du im <a href="https://www.erwerbslos.de/adressen">Beratungsstellen-Verzeichnis der KOS</a>.</p>
+        </div>
+      </div>
+      <div class="tile" style="cursor:default">
+        <div>
+          <h3>Schuldner- und Insolvenzberatung</h3>
+          <p>Kostenfreie, vertrauliche Schuldnerberatung gemeinnütziger Träger (wie Caritas, Diakonie, AWO), die hilft, finanziellen Druck ohne Vorurteile zu bewältigen.</p>
+          <p class="contact">Jetzt jemandem schreiben: <a href="https://www.caritas.de/hilfeundberatung/onlineberatung/schuldnerberatung/">Online-Schuldnerberatung der Caritas</a> – kostenlos, anonym und sicher; erste Fragen werden in der Regel innerhalb von zwei Werktagen beantwortet.<br>Oder eine kostenlose Schuldnerberatung in deiner Nähe per Postleitzahl finden: <a href="https://www.meine-schulden.de/beratungsstellen">meine-schulden.de</a> (Verzeichnis mit mehr als 1.400 Beratungsstellen, betrieben von der Bundesarbeitsgemeinschaft Schuldnerberatung).</p>
+        </div>
+      </div>
+      <div class="tile" style="cursor:default">
+        <div>
+          <h3>Sozialberatung &amp; Wohlfahrtsverbände</h3>
+          <p>Unabhängige Beratungsstellen karitativer Verbände, die vertrauliche sozialrechtliche Unterstützung bei Fragen zu Wohnen, Leistungen und Bescheiden bieten.</p>
+          <p class="contact">Jetzt jemandem schreiben: <a href="https://www.caritas.de/hilfeundberatung/onlineberatung/allgemeine-soziale-beratung/">Online-Sozialberatung der Caritas</a> – kostenlos, anonym und sicher; erste Fragen werden in der Regel innerhalb von zwei Werktagen beantwortet.<br>Oder Beratung in deiner Nähe finden: <a href="https://www.sozialportal.net/">sozialportal.net</a> – ein bundesweites Suchportal für Sozialberatung und Hilfsangebote, betrieben von Tacheles e.V.<br>Caritas: <a href="https://www.caritas.de/hilfeundberatung/hilfeundberatung">Angebot vor Ort per Postleitzahl suchen</a>.<br>Dachverband der Wohlfahrtsverbände (AWO, Caritas, Paritätischer, DRK, Diakonie, ZWST): <a href="https://www.bagfw.de/">bagfw.de</a></p>
+        </div>
+      </div>
+      <div class="tile" style="cursor:default">
+        <div>
+          <h3>KOS – Koordinierungsstelle gewerkschaftlicher Arbeitslosengruppen</h3>
+          <p>Eine bundesweite Koordinierungsstelle für gewerkschaftsnahe Gruppen von Erwerbslosen. Sie führt ein durchsuchbares Verzeichnis von Beratungsstellen für Erwerbslose. Sie ist ein Koordinationsnetzwerk, keine Hotline für die Beratung im Einzelfall.</p>
+          <p class="contact">E-Mail: <a href="mailto:info@erwerbslos.de">info@erwerbslos.de</a> · Telefon: <a href="tel:+493086876700">030 868 767 0-0</a><br>Alte Jakobstraße 149, 10969 Berlin</p>
+          <p><a href="https://www.erwerbslos.de/adressen">Verzeichnis der Beratungsstellen (erwerbslos.de)</a></p>
+        </div>
+      </div>
+      <div class="tile" style="cursor:default">
+        <div>
+          <h3>Sozialverband VdK Deutschland e.V.</h3>
+          <p>Ein großer Sozialverband. Mitglieder erhalten sozialrechtliche Beratung und bei Bedarf Vertretung vor den Sozialgerichten – unter anderem zu Rente, Gesundheit, Pflege, Behinderung und Grundsicherung. Es gelten Mitgliedschaft und Mitgliedsbeiträge.</p>
+          <p class="contact">Bundesverband: <a href="mailto:kontakt@vdk.de">kontakt@vdk.de</a> · <a href="tel:+493092105800">030 92 10 580-0</a><br>Mitgliedschaftsfragen und Termine für die Rechtsberatung laufen nur über deinen Landesverband.</p>
+          <p><a href="https://www.vdk.de/">vdk.de</a></p>
+        </div>
+      </div>
+      <div class="tile" style="cursor:default">
+        <div>
+          <h3>Berliner Arbeitslosenzentrum (BALZ)</h3>
+          <p>Eine Berliner Beratungsstelle für Erwerbslose und Menschen mit geringem Einkommen. Sie berät zu Arbeitslosengeld und Grundsicherung. Beratung gibt es telefonisch, online (Chat, Video, sicherer Dokumentenaustausch) und mobil – vor Berliner Jobcentern und an einem Beratungsbus. Nur Berlin.</p>
+          <p class="contact">Beratungstelefon: <a href="tel:+4930235987987">030 235 987 987</a> (Mo–Do 10:30–12:30 Uhr, Mi auch 16–18 Uhr)<br>Büro: <a href="tel:+4930235987986">030 235 987 986</a></p>
+          <p><a href="https://www.berliner-arbeitslosenzentrum.de/">berliner-arbeitslosenzentrum.de</a></p>
+        </div>
+      </div>
+      <div class="tile" style="cursor:default">
+        <div>
+          <h3>Bürgertelefon des Bundesministeriums für Arbeit und Soziales (BMAS)</h3>
+          <p>Das Informationstelefon des Ministeriums zu Arbeitslosenversicherung und Grundsicherung für Arbeitsuchende (Grundsicherungsgeld). Bundesweit. Das ist ein staatliches Informationstelefon, keine unabhängige Beratung oder Interessenvertretung.</p>
+          <p class="contact">Telefon: <a href="tel:+4930221911003">030 221 911 003</a><br>Mo–Do 8–17 Uhr, Fr 8–12 Uhr</p>
+          <p><a href="https://www.bmas.de/DE/Service/Kontakt/Buergertelefon/buergertelefon.html">bmas.de – Bürgertelefon</a></p>
+        </div>
+      </div>
+      <div class="tile" style="cursor:default">
+        <div>
+          <h3>SoVD – Sozialverband Deutschland e.V.</h3>
+          <p>Neben dem VdK der andere große Sozialverband Deutschlands, bundesweit aktiv. Mitglieder erhalten Beratung zu sozialrechtlichen Fragen. Der Bundesverband kann dir sagen, wo die nächste Geschäftsstelle ist. Es gelten Mitgliedschaft und Mitgliedsbeiträge.</p>
+          <p class="contact">Bundesverband: <a href="mailto:kontakt@sovd.de">kontakt@sovd.de</a> · <a href="tel:+493072622220">030 72 62 22-0</a><br>Stralauer Straße 63, 10179 Berlin</p>
+          <p><a href="https://www.sovd.de/">sovd.de</a></p>
+        </div>
+      </div>
+      </div>
+    </details>
+
+
+    <p class="small" style="margin-top:18px"><em>Die Angaben dienen der Orientierung – keine Garantie für die Verfügbarkeit von Angeboten und keine Rechtsberatung. WIEDER ICH steht in keiner Verbindung zu den genannten Organisationen. Bitte prüfe Kontaktdaten, Öffnungszeiten, Voraussetzungen, Kosten und Verfügbarkeit direkt, bevor du dich darauf verlässt. Zuletzt geprüft: 5. Dezember 2026.</em></p>
   </section>
 
   <section id="books">
-    <div class="section-intro">
-      <div class="eyebrow">Optionale Begleiter</div>
-      <h2>Bücher, die bestärken, ohne zu belehren</h2>
+    <details class="fold">
+      <summary>Bücher, die bestärken, ohne zu belehren</summary>
       <p>Keine Hausaufgaben und keine Selbsthilfe-Checklisten – sondern nachdenkliche Bücher, die Knappheit, Bürokratie, Erschöpfung und menschliche Würde aufrichtig beleuchten.</p>
-    </div>
     <div class="grid">
       <div class="tile" style="cursor:default">
         <div>
@@ -323,69 +468,61 @@ footer{border-top:1px solid var(--line);padding:28px 20px;color:var(--muted);fon
         </div>
       </div>
     </div>
-  </section>
-
-  <section id="support">
-    <div class="section-intro">
-      <div class="eyebrow">Unabhängige Unterstützungsnetzwerke</div>
-      <h2>Wo du empathische, nicht-strafende Hilfe findest</h2>
-      <p>Du musst dich nicht allein durch das System kämpfen. Unten findest du vertrauenswürdige, unabhängige Organisationen, Beratungsnetzwerke und Rechtshilfe-Initiativen, die außerhalb der staatlichen Jobcenter agieren und deine Rechte und Würde in den Mittelpunkt stellen.</p>
-    </div>
-
-    <div class="grid">
-      <div class="tile" style="cursor:default">
-        <div>
-          <h3>Tacheles e.V.</h3>
-          <p>Eine der bekanntesten unabhängigen Interessenvertretungen für Sozialrecht in Deutschland. Bietet umfangreiche Online-Datenbanken, Rechtsprechungsübersichten und Leitfäden für Menschen im SGB-II-Leistungsbezug (Grundsicherungsgeld, ehemals Bürgergeld).</p>
-          <p><a href="https://tacheles-sozialhilfe.org/" style="color:var(--green)">tacheles-sozialhilfe.org</a></p>
-        </div>
-      </div>
-
-      <div class="tile" style="cursor:default">
-        <div>
-          <h3>Lokale Erwerbsloseninitiativen</h3>
-          <p>Solidarische Selbsthilfegruppen in vielen deutschen Städten, die kostenfreie Beratung und Begleitung zu Jobcenter-Terminen (<em>Beistand nach § 13 SGB X</em>) anbieten.</p>
-        </div>
-      </div>
-
-      <div class="tile" style="cursor:default">
-        <div>
-          <h3>Schuldner- und Insolvenzberatung</h3>
-          <p>Kostenfreie, vertrauliche Schuldnerberatung gemeinnütziger Träger (wie Caritas, Diakonie, AWO), die hilft, finanziellen Druck ohne Vorurteile zu bewältigen.</p>
-        </div>
-      </div>
-
-      <div class="tile" style="cursor:default">
-        <div>
-          <h3>Sozialberatung &amp; Wohlfahrtsverbände</h3>
-          <p>Unabhängige Beratungsstellen karitativer Verbände, die vertrauliche sozialrechtliche Unterstützung bei Fragen zu Wohnen, Leistungen und Bescheiden bieten.</p>
-        </div>
-      </div>
-    </div>
+    </details>
   </section>
 
   <section id="trust">
-    <div class="section-intro">
-      <div class="eyebrow">Transparenz &amp; Fundierung</div>
-      <h2>Forschung &amp; evidenzbasierter Kontext</h2>
-    </div>
 
-    <div class="panel clay">
-      <h3>Technischer Datenschutz-Nachweis</h3>
-      <p>Diese Seite ist ein statisches, clientseitiges HTML-Dokument ohne Backend-Server, ohne Datenbank, ohne Cookies und ohne Tracking-Skripte. Du kannst dies selbst in jedem Browser überprüfen, indem du die Entwicklertools öffnest (<code>F12</code> &rarr; Tab „Netzwerk“) und beobachtest, dass beim Lesen oder Tippen null Datenpakete dein Gerät verlassen.</p>
-    </div>
+    <details class="fold">
+      <summary>Technischer Datenschutz-Nachweis</summary>
+      <p>Diese Seite ist eine statische HTML-Seite. Ihr Code enthält keine Analyse-Tools, keine Werbe-Tracker, keine Benutzerkonten, keine Kontaktformulare und kein Backend, und du musst keine persönlichen Daten eingeben, um sie zu lesen. Die Seite wird über GitHub Pages gehostet; GitHub protokolliert aus Sicherheitsgründen die IP-Adressen der Besucher:innen. Externe Links, etwa der Schnellausstieg, führen zu anderen Websites mit eigenen Datenschutzpraktiken. Deshalb können wir nicht versprechen, dass bei deinem Besuch überhaupt keine Daten verarbeitet werden.</p>
+    </details>
 
-    <details open>
+    <details class="fold">
       <summary>Wissenschaftliche &amp; empirische Referenzen (Erweiterte Übersicht)</summary>
       <div style="padding-top:14px;color:#43514b;font-size:.94rem">
-        <p><strong>Administrative Burden (Verwaltungslasten &amp; Nichtinanspruchnahme):</strong> Pamela Herd &amp; Donald P. Moynihan, <em>Administrative Burden: Policymaking by Other Means</em> (2018) – systematisiert Lernkosten (<em>Learning Costs</em>), Befolgungskosten (<em>Compliance Costs</em>) und psychologische Kosten (<em>Psychological Costs</em>: Stigma, Autonomieverlust, chronischer Stress) an der Schnittstelle zwischen Bürger:innen und Sozialstaat.</p>
-        <p><strong>Bürokratie, Street-Level Bureaucracy &amp; Entfremdung:</strong> Max Weber, <em>Wirtschaft und Gesellschaft</em> (1922) zur bürokratischen Rationalisierung und Entpersönlichung; Michael Lipsky, <em>Street-Level Bureaucracy</em> (1980) zu Ermessensspielräumen, Standardisierung und struktureller Reibung im Behördenalltag; David Graeber, <em>The Utopia of Rules</em> (2015) zur asymmetrischen Deutungs- und Definitionsmacht starrer Regelwerke.</p>
-        <p><strong>Erwerbsnormen, latente Funktionen &amp; soziales Stigma:</strong> Marie Jahoda, Paul Lazarsfeld &amp; Hans Zeisel, <em>Die Arbeitslosen von Marienthal</em> (1933) sowie Jahodas Modell der fünf latenten Funktionen von Erwerbsarbeit (Zeitstruktur, Sozialkontakte, kollektive Ziele, Status/Identität, regelmäßige Aktivität); Erving Goffman, <em>Stigma</em> (1963) über soziale Identitätsbedrohung, Informationskontrolle und Rückzug; Robert Walker, <em>The Shame of Poverty</em> (2014) zur globalen Verknüpfung von Armut und sozialer Beschämung.</p>
-        <p><strong>Knappheit, kognitive Bandbreite &amp; Risikoasymmetrie:</strong> Sendhil Mullainathan &amp; Eldar Shafir, <em>Scarcity: Why Having Too Little Means So Much</em> (2013) sowie Mani et al., <em>Science</em> (2013) zur messbaren Taxierung kognitiver Bandbreite durch akute finanzielle Knappheit; Daniel Kahneman &amp; Amos Tversky (1979) zur Verlustaversion unter asymmetrischen Existenzrisiken.</p>
-        <p><strong>Deutsche Arbeitsmarkt-, Sanktions- &amp; Gesundheitsforschung (SGB II):</strong> Empirische Befunde des Instituts für Arbeitsmarkt- und Berufsforschung (IAB) zu Sanktionsfolgen, materieller Unterdeckung, psychosozialer Belastung und verdeckter Armut (Nichtinanspruchnahme von Leistungen); Kroll &amp; Lampert (Robert Koch-Institut) zum Zusammenhang von Langzeitarbeitslosigkeit, chronischem Stress und gesundheitlicher Ungleichheit; Paul &amp; Moser (2009), Metaanalyse zu Arbeitslosigkeit und psychischer Gesundheit (<em>Journal of Vocational Behavior</em>).</p>
-        <p><strong>Chronischer Stress, Nervensystem &amp; Vermeidungsreflexe:</strong> Bruce S. McEwen (1998) zum Konzept der <em>allostatischen Last</em> (chronische Überbeanspruchung physiologischer Stresssysteme bei dauerhafter Bedrohung); Stress- und Traumapsychologie zu Hypervigilanz, Erstarrungs- und Vermeidungsbewältigung (<em>Avoidance Coping</em>) bei erschöpften Bewältigungsressourcen.</p>
-        <p><strong>Erlernte Hilflosigkeit &amp; Selbstwirksamkeit:</strong> Martin E. P. Seligman, <em>Helplessness</em> (1975) sowie Steven F. Maier &amp; Martin E. P. Seligman (2016) zur neurobiologischen Anpassung an unkontrollierbare Stressoren; Albert Bandura, <em>Self-Efficacy: The Exercise of Control</em> (1997) über die Erosion von Selbstwirksamkeit unter nicht-kontingenten Bedingungen.</p>
-        <p><strong>Datenschutz &amp; Überwachungsabwehr (Privacy by Design):</strong> Ann Cavoukian, <em>Privacy by Design</em> (2009) zur strikten Datenminimierung und lokalen Verarbeitung; europäische Grundsätze der Datensparsamkeit (Art. 5 Abs. 1 lit. c DSGVO) zum Schutz vulnerabler Zielgruppen vor sekundärer Stigmatisierung und Datenabfluss.</p>
+        <h4 style="color:var(--green);margin:6px 0 8px">Studien, Übersichtsarbeiten &amp; amtliche Quellen</h4>
+        <ul class="start-list">
+          <li>Anandi Mani, Sendhil Mullainathan, Eldar Shafir &amp; Jiaying Zhao (2013). <em>Poverty impedes cognitive function</em>. Science 341(6149), 976–980. <a href="https://doi.org/10.1126/science.1238041" style="color:var(--green)">doi:10.1126/science.1238041</a></li>
+          <li>Johannes Haushofer &amp; Ernst Fehr (2014). <em>On the psychology of poverty</em>. Science 344(6186), 862–867. <a href="https://doi.org/10.1126/science.1232491" style="color:var(--green)">doi:10.1126/science.1232491</a></li>
+          <li>Johannes Haushofer &amp; Daniel Salicath (2023). <em>The Psychology of Poverty: Where Do We Stand?</em> NBER Working Paper 31977.</li>
+          <li>Donald P. Moynihan, Pamela Herd &amp; Hope Harvey (2015). <em>Administrative Burden: Learning, Psychological, and Compliance Costs in Citizen-State Interactions</em>. Journal of Public Administration Research and Theory 25(1), 43–69. <a href="https://doi.org/10.1093/jopart/muu009" style="color:var(--green)">doi:10.1093/jopart/muu009</a></li>
+          <li>Karsten I. Paul &amp; Klaus Moser (2009). <em>Unemployment impairs mental health: Meta-analyses</em>. Journal of Vocational Behavior 74(3), 264–282. <a href="https://doi.org/10.1016/j.jvb.2009.01.001" style="color:var(--green)">doi:10.1016/j.jvb.2009.01.001</a></li>
+          <li>F. M. McKee-Ryan, Z. Song, C. R. Wanberg &amp; A. J. Kinicki (2005). <em>Psychological and physical well-being during unemployment: a meta-analytic study</em>. Journal of Applied Psychology 90(1), 53–76. <a href="https://doi.org/10.1037/0021-9010.90.1.53" style="color:var(--green)">doi:10.1037/0021-9010.90.1.53</a></li>
+          <li>Connie R. Wanberg (2012). <em>The Individual Experience of Unemployment</em>. Annual Review of Psychology 63, 369–396. <a href="https://doi.org/10.1146/annurev-psych-120710-100500" style="color:var(--green)">doi:10.1146/annurev-psych-120710-100500</a></li>
+          <li>Bruce S. McEwen (1998). <em>Protective and damaging effects of stress mediators</em>. New England Journal of Medicine 338(3), 171–179. <a href="https://doi.org/10.1056/NEJM199801153380307" style="color:var(--green)">doi:10.1056/NEJM199801153380307</a></li>
+          <li>Steven F. Maier &amp; Martin E. P. Seligman (2016). <em>Learned helplessness at fifty: Insights from neuroscience</em>. Psychological Review 123(4), 349–367. <a href="https://doi.org/10.1037/rev0000033" style="color:var(--green)">doi:10.1037/rev0000033</a></li>
+          <li>Daniel Kahneman &amp; Amos Tversky (1979). <em>Prospect Theory: An Analysis of Decision under Risk</em>. Econometrica 47(2), 263–292.</li>
+          <li>Sharon Wright, Del Roy Fletcher &amp; Alasdair Stewart (2020). <em>Punitive benefit sanctions, welfare conditionality, and the social abuse of unemployed people in Britain: transforming claimants into offenders?</em> Social Policy and Administration 54(2), 278–294. <a href="https://doi.org/10.1111/spol.12577" style="color:var(--green)">doi:10.1111/spol.12577</a></li>
+          <li>Lars Eric Kroll &amp; Thomas Lampert (2012). <em>Arbeitslosigkeit, prekäre Beschäftigung und Gesundheit</em>. GBE kompakt 1/2012, Robert Koch-Institut. <a href="https://doi.org/10.25646/3045" style="color:var(--green)">doi:10.25646/3045</a></li>
+          <li>Kerstin Bruckmeier, Johannes Pauser, Ulrich Walwei &amp; Jürgen Wiemers (2013). <em>Simulationsrechnungen zum Ausmaß der Nicht-Inanspruchnahme von Leistungen der Grundsicherung</em>. IAB-Forschungsbericht 05/2013.</li>
+          <li>Hermann Buslei, Johannes Geyer, Peter Haan &amp; Michelle Harnisch (2019). <em>Starke Nichtinanspruchnahme von Grundsicherung deutet auf hohe verdeckte Altersarmut</em>. DIW Wochenbericht 49/2019, 909–917.</li>
+          <li>Bundesverfassungsgericht, Urteil vom 5. November 2019, 1 BvL 7/16 – Hartz-IV-Sanktionen teilweise verfassungswidrig.</li>
+          <li>Marie Jahoda, Paul F. Lazarsfeld &amp; Hans Zeisel (1933). <em>Die Arbeitslosen von Marienthal</em>. Leipzig: Hirzel.</li>
+          <li>Klaus Dörre, Karin Scherschel, Melanie Booth, Tine Haubner, Kai Marquardsen &amp; Karen Schierhorn (2013). <em>Bewährungsproben für die Unterschicht? Soziale Folgen aktivierender Arbeitsmarktpolitik</em>. Campus.</li>
+          <li>Tracy Shildrick, Robert MacDonald, Colin Webster &amp; Kayleigh Garthwaite (2012). <em>Poverty and Insecurity: Life in Low-Pay, No-Pay Britain</em>. Policy Press.</li>
+          <li>Verordnung (EU) 2016/679 (DSGVO), Art. 5 Abs. 1 lit. c – Datenminimierung.</li>
+        </ul>
+        <h4 style="color:var(--green);margin:18px 0 8px">Bücher &amp; Theorie</h4>
+        <ul class="start-list">
+          <li>Max Weber (1922). <em>Wirtschaft und Gesellschaft</em>. Mohr (Paul Siebeck).</li>
+          <li>Michael Lipsky (1980). <em>Street-Level Bureaucracy: Dilemmas of the Individual in Public Services</em>. Russell Sage Foundation.</li>
+          <li>David Graeber (2015). <em>The Utopia of Rules: On Technology, Stupidity, and the Secret Joys of Bureaucracy</em>. Melville House.</li>
+          <li>Pamela Herd &amp; Donald P. Moynihan (2018). <em>Administrative Burden: Policymaking by Other Means</em>. Russell Sage Foundation.</li>
+          <li>Erving Goffman (1963). <em>Stigma: Notes on the Management of Spoiled Identity</em>. Prentice-Hall.</li>
+          <li>Robert Walker (2014). <em>The Shame of Poverty</em>. Oxford University Press.</li>
+          <li>Ruth Lister (2004). <em>Poverty</em>. Polity.</li>
+          <li>Axel Honneth (1992). <em>Kampf um Anerkennung</em>. Suhrkamp.</li>
+          <li>Pierre Bourdieu u. a. (1993). <em>La misère du monde</em>. (Englisch: <em>The Weight of the World: Social Suffering in Contemporary Society</em>, Stanford University Press, 1999.)</li>
+          <li>Sendhil Mullainathan &amp; Eldar Shafir (2013). <em>Scarcity: Why Having Too Little Means So Much</em>. Times Books.</li>
+          <li>Martin E. P. Seligman (1975). <em>Helplessness: On Depression, Development, and Death</em>. W. H. Freeman.</li>
+          <li>Albert Bandura (1997). <em>Self-Efficacy: The Exercise of Control</em>. W. H. Freeman.</li>
+          <li>Richard S. Lazarus &amp; Susan Folkman (1984). <em>Stress, Appraisal, and Coping</em>. Springer.</li>
+          <li>Robert M. Sapolsky (1994). <em>Why Zebras Don’t Get Ulcers</em>. W. H. Freeman.</li>
+          <li>Richard Sennett (1998). <em>The Corrosion of Character: The Personal Consequences of Work in the New Capitalism</em>. Norton.</li>
+          <li>Guy Standing (2011). <em>The Precariat: The New Dangerous Class</em>. Bloomsbury.</li>
+          <li>Richard Wilkinson &amp; Kate Pickett (2009). <em>The Spirit Level: Why More Equal Societies Almost Always Do Better</em>. Allen Lane.</li>
+        </ul>
       </div>
     </details>
   </section>
@@ -403,7 +540,7 @@ footer{border-top:1px solid var(--line);padding:28px 20px;color:var(--muted);fon
       10965 Berlin</p>
       <p><strong>Kontakt</strong><br>
       Telefon: +49 (0)176 31106961<br>
-      E-Mail: <a href="mailto:lenox@brooklynbridge.de" style="color:var(--green)">lenox@brooklynbridge.de</a></p>
+      E-Mail: <a href="mailto:info@wieder-ich.com" style="color:var(--green)">info@wieder-ich.com</a></p>
       <p><strong>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</strong><br>
       Adam Lenox, Anschrift wie oben</p>
       <p><strong>Hinweis</strong><br>
@@ -414,7 +551,7 @@ footer{border-top:1px solid var(--line);padding:28px 20px;color:var(--muted);fon
       <summary>Datenschutzerklärung</summary>
       <div class="panel">
       <p><strong>1. Verantwortlicher</strong><br>
-      Adam Lenox, Fidicinstr. 26, 10965 Berlin, E-Mail: <a href="mailto:lenox@brooklynbridge.de" style="color:var(--green)">lenox@brooklynbridge.de</a></p>
+      Adam Lenox, Fidicinstr. 26, 10965 Berlin, E-Mail: <a href="mailto:info@wieder-ich.com" style="color:var(--green)">info@wieder-ich.com</a></p>
 
       <p><strong>2. Grundsatz</strong><br>
       WIEDER ICH selbst erhebt, speichert und verarbeitet keine personenbezogenen Daten. Die Seite verwendet keine Cookies, keine Analyse- oder Tracking-Werkzeuge, keine eingebundenen Schriftarten oder Inhalte von Drittanbietern, keine Kontaktformulare und keine Benutzerkonten.</p>
@@ -422,53 +559,51 @@ footer{border-top:1px solid var(--line);padding:28px 20px;color:var(--muted);fon
       <p><strong>3. Hosting</strong><br>
       Die Seite wird über GitHub Pages gehostet, einen Dienst der GitHub, Inc. (USA). Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Verbindungsdaten; insbesondere wird die IP-Adresse aus Sicherheitsgründen protokolliert und gespeichert. Diese Verarbeitung ist erforderlich, um die Seite sicher und stabil auszuliefern (Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO). Auf diese Protokolle hat das Projekt keinen Zugriff und wertet sie nicht aus. Dabei kann eine Übermittlung von Daten in die USA stattfinden. Sie stützt sich auf den Angemessenheitsbeschluss der EU-Kommission zum EU-U.S. Data Privacy Framework (Art. 45 DSGVO), nach dem GitHub zertifiziert ist, ergänzend auf Standardvertragsklauseln (Art. 46 DSGVO). Die Speicherdauer der Protokolle bestimmt GitHub. Du kannst der Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO jederzeit aus Gründen, die sich aus deiner besonderen Situation ergeben, widersprechen (Art. 21 DSGVO). Weitere Informationen: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" style="color:var(--green)">Datenschutzerklärung von GitHub</a>.</p>
 
-      <p><strong>4. Ruhiger Raum (lokale Notizen)</strong><br>
-      Texte, die du im Bereich „Ruhiger Raum“ eingibst, werden ausschließlich im Arbeitsspeicher deines Browsers verarbeitet. Sie werden nicht an einen Server übertragen und nicht dauerhaft gespeichert. Der optionale Export erzeugt eine Textdatei direkt auf deinem Gerät.</p>
-
-      <p><strong>5. Externe Links</strong><br>
+      <p><strong>4. Externe Links</strong><br>
       Diese Seite enthält Links zu externen Angeboten (z. B. Beratungsstellen und der Schnellausstieg). Erst wenn du einen Link anklickst, verlässt du WIEDER ICH; ab dann gelten die Datenschutzbestimmungen des jeweiligen Anbieters.</p>
 
-      <p><strong>6. E-Mail-Kontakt</strong><br>
+      <p><strong>5. E-Mail-Kontakt</strong><br>
       Wenn du per E-Mail Kontakt aufnimmst, werden deine Angaben nur zur Beantwortung deiner Anfrage verwendet und anschließend gelöscht, soweit keine gesetzlichen Aufbewahrungspflichten bestehen (Art. 6 Abs. 1 lit. b bzw. f DSGVO).</p>
 
-      <p><strong>7. Deine Rechte</strong><br>
+      <p><strong>6. Deine Rechte</strong><br>
       Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO). Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, in Berlin bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit.</p>
 
-      <p>Stand: November 2026</p>
+      <p>Stand: Dezember 2026</p>
     </div>
     </details>
   </section>
 </main>
 
 <footer>
-  WIEDER ICH · Eine Untersuchung darüber, was Bürokratie und Knappheit mit einem Menschen machen.<br>
+  WIEDER ICH ist ein kostenloses, unabhängiges digitales Angebot, das die psychologischen, sozialen und wirtschaftlichen Folgen von Langzeitarbeitslosigkeit, finanzieller Knappheit und bürokratischer Abhängigkeit beleuchtet.<br>
   Aktive Web-Instanz: <a href="https://wieterich.github.io/" style="color:var(--green)">wieterich.github.io</a> · Unabhängiges Open-Source-Civic-Tech-Projekt – keine Behördenverbindung, kein Tracking, keine Therapie und keine Rechtsberatung.<br>
+  Kontakt: <a href="mailto:info@wieder-ich.com" style="color:var(--green)">info@wieder-ich.com</a><br>
   <a href="#impressum" style="color:var(--green)">Impressum</a> · <a href="#datenschutz" style="color:var(--green)">Datenschutzerklärung</a> · <a href="https://github.com/Wieterich/wieterich.github.io" style="color:var(--green)">Quellcode (MIT-Lizenz)</a> · <a href="en.html" lang="en" hreflang="en" style="color:var(--green)">English version</a>
 </footer>
 
 <script>
 const essays = {
   'trap-1': {
-    title: '1. Die EKS-Falle (Einkommensschätzungen für Selbstständige)',
+    title: '1. Das EKS-Dilemma (Einkommensschätzungen für Selbstständige)',
     body: `
-      <p>Wenn du versuchst, ein kleines ergänzendes Einkommen als Selbstständige:r zu erzielen, wirst du gezwungen, deine Einnahmen 6 Monate im Voraus zu schätzen. Schätzt du zu hoch, bekommst du vorerst weniger Geld – die Differenz wird nach der abschließenden Entscheidung nachgezahlt, aber bis dahin kann es knapp werden. Schätzt du zu niedrig, verlangt das Jobcenter nach Ende des Bewilligungszeitraums zu viel gezahltes Geld zurück. Das System begegnet prekären Kleinstunternehmer:innen mit starrem bürokratischem Misstrauen.</p>
-      
+      <p>Wenn du versuchst, ein kleines ergänzendes Einkommen als Selbstständige:r zu erzielen, musst du dein Einkommen für den Bewilligungszeitraum im Voraus schätzen – bei vorläufigen Entscheidungen in der Regel für 6 Monate (EKS, § 41 Abs. 3 SGB II). Schätzt du zu hoch, bekommst du vorerst weniger Geld – die Differenz wird nach der abschließenden Entscheidung nachgezahlt, aber bis dahin kann es knapp werden. Schätzt du zu niedrig, fordert das Jobcenter zu viel gezahltes Geld nach der abschließenden Entscheidung zurück, die in der Regel nach Ende des Bewilligungszeitraums getroffen wird (§ 41a SGB II). Das System begegnet prekären Kleinstunternehmer:innen mit starrem bürokratischem Misstrauen.</p>
+
       <h4>Der Realitätscheck</h4>
       <p>Du bist weder schlecht in Mathe noch finanziell unverantwortlich. Die verpflichtende 6-Monats-Schätzung ist für stabile, feste Angestelltenverhältnisse mit planbaren Stunden gebaut – nicht für schwankende Freelancer-Aufträge, Solo-Selbstständigkeit oder unregelmäßige Einkünfte.</p>
-      
+
       <h4>Die psychologische Belastung</h4>
       <p>Sie erzeugt chronische finanzielle Angst und lässt jeden neuen Kundenkontakt wie ein hochriskantes Glücksspiel mit der Behörde wirken statt wie eine Chance zur Stabilisierung.</p>
 
-      <h4>Wie man sie dekodiert (Handlungsstrategie)</h4>
+      <h4>Praktische Tipps</h4>
       <p>&bull; <strong>Realistisch schätzen und begründen:</strong> Schätze dein Einkommen realistisch und begründe deine Annahmen schriftlich (z. B. bisherige Umsätze, feste Aufträge) – zu niedrige Schätzungen führen später zu Erstattungsforderungen.<br>
       &bull; <strong>Abweichungen sofort melden:</strong> Weichen deine Einnahmen deutlich von der Schätzung ab – nach oben oder unten –, melde das sofort schriftlich und dokumentiere jede Einnahme und Ausgabe, statt auf die Schlussabrechnung zu warten. Bei höheren Einnahmen vermeidest du so spätere Rückforderungen, bei niedrigeren kann die vorläufige Leistung angepasst werden.<br>
-      &bull; <strong>Die Ein-Jahres-Prüfung kennen:</strong> Seit Juli 2026 prüft das Jobcenter spätestens nach einem Jahr ununterbrochenen Leistungsbezugs, ob deine Selbstständigkeit wirtschaftlich tragfähig ist oder ob eine Beschäftigung zumutbar wäre. Halte Umsätze, Aufträge und deine geschäftliche Entwicklung deshalb laufend nachvollziehbar fest.</p>
+      &bull; <strong>Die Ein-Jahres-Prüfung kennen:</strong> Seit Juli 2026 muss das Jobcenter spätestens nach einem Jahr ununterbrochenen Leistungsbezugs prüfen (§ 10 Abs. 2 Nr. 5 SGB II), ob deine Selbstständigkeit wirtschaftlich tragfähig ist oder ob dir eine Beschäftigung zumutbar wäre. Halte Umsätze, Aufträge und deine geschäftliche Entwicklung deshalb laufend nachvollziehbar fest.</p>
     `
   },
   'trap-2': {
-    title: '2. Die Vermittlungsbudget-Falle (VM)',
+    title: '2. Das Vermittlungsbudget-Dilemma (VM)',
     body: `
-      <p>Regel #1: Du musst dich aktiv bewerben. Regel #2: Erstattungen für Bewerbungs- oder Reisekosten müssen beantragt werden, <em>bevor</em> die Kosten entstehen – ein formloser Antrag, z. B. per E-Mail, genügt. Wenn du schnell handelst, um ein Vorstellungsgespräch wahrzunehmen, und die Belege später einreichst, wird die Erstattung routinemäßig mangels „vorheriger Antragstellung“ abgelehnt.</p>
+      <p>Regel #1: Du musst dich aktiv bewerben. Regel #2: Die Erstattung von Bewerbungs- oder Reisekosten muss beantragt werden, <em>bevor</em> die Kosten entstehen. Den Antrag kannst du online, schriftlich, persönlich oder telefonisch stellen. Wenn du schnell handelst, um ein Vorstellungsgespräch wahrzunehmen, und die Belege erst danach einreichst, können die Kosten nicht erstattet werden.</p>
 
       <h4>Der Realitätscheck</h4>
       <p>Dies fängt dich in einem finanziellen Double Bind, in dem berufliche Eigeninitiative als Regelverstoß bestraft wird, weil der Antrag gestellt sein muss, bevor Kosten entstehen – auch wenn die Einladung kurzfristig kommt.</p>
@@ -476,13 +611,13 @@ const essays = {
       <h4>Die psychologische Belastung</h4>
       <p>Gibt dir das Gefühl, dafür bestraft zu werden, dass du Initiative zeigst und schnell auf Einladungen reagierst.</p>
 
-      <h4>Wie man sie dekodiert (Handlungsstrategie)</h4>
-      <p>&bull; <strong>Antrag stellen, bevor Kosten entstehen:</strong> Beantrage die Übernahme von Bewerbungs- und Reisekosten, bevor die Kosten anfallen – am besten schriftlich, z. B. per E-Mail an deine Sachbearbeitung.<br>
+      <h4>Praktische Tipps</h4>
+      <p>&bull; <strong>Antrag stellen, bevor Kosten entstehen:</strong> Beantrage die Übernahme von Bewerbungs- und Reisekosten, bevor die Kosten anfallen – online, schriftlich, persönlich oder telefonisch. Ein schriftlicher Antrag (z. B. per E-Mail) gibt dir einen Nachweis.<br>
       &bull; <strong>Jeden Beleg &amp; digitalen Nachweis sichern:</strong> Wenn ein kurzfristiges Vorstellungsgespräch sofortige Reisekosten erfordert, stelle den Antrag vor dem Ticketkauf per E-Mail an deine Sachbearbeitung und bewahre die E-Mail und alle Belege auf.</p>
     `
   },
   'trap-3': {
-    title: '3. Die Gesundheits- vs. Verfügbarkeits-Falle (Double Bind)',
+    title: '3. Das Gesundheits- vs. Verfügbarkeits-Dilemma (Double Bind)',
     body: `
       <p>Wenn du meldest, dass gesundheitliche Probleme, Stress oder Erschöpfung deine Belastbarkeit einschränken, drohen langwierige medizinische Begutachtungen und anhaltender Druck. Erklärst du dich ohne Einschränkung zu 100 % arbeitsfähig, wirst du in schlecht bezahlte, hochbelastende Jobs gedrängt, die deine Genesung zerstören und den Burnout vertiefen.</p>
 
@@ -492,31 +627,31 @@ const essays = {
       <h4>Die psychologische Belastung</h4>
       <p>Chronische Angst davor, gegenüber Behörden die Wahrheit über die eigene Gesundheit auszusprechen.</p>
 
-      <h4>Wie man sie dekodiert (Handlungsstrategie)</h4>
+      <h4>Praktische Tipps</h4>
       <p>&bull; <strong>Medizinische Realität von bürokratischer Compliance trennen:</strong> Lass deine behandelnden Ärztinnen und Ärzte konkrete, objektive Funktionseinschränkungen attestieren (z. B. durch Arbeitsunfähigkeitsbescheinigungen oder fachärztliche Stellungnahmen), statt deine Gesundheit mündlich mit Sachbearbeitenden zu verhandeln, die kein medizinisches Fachpersonal sind.<br>
       &bull; <strong>Auf schriftliche Kommunikation setzen:</strong> Kommuniziere Fragen zu Belastbarkeit oder gesundheitlichen Einschränkungen ausschließlich schriftlich, damit Erwartungen nachvollziehbar dokumentiert sind und du vor mündlichen Missverständnissen geschützt bist.</p>
     `
   },
   'trap-4': {
-    title: '4. Die Kooperations- vs. Autonomie-Falle (Double Bind)',
+    title: '4. Das Kooperations- vs. Autonomie-Dilemma (Double Bind)',
     body: `
       <p>Das System verlangt absolute Kooperation und Fügsamkeit bei jeder Vorgabe, jedem Fragebogen und jeder Maßnahme. Willkürliche oder entwürdigende Maßnahmen zu befolgen untergräbt jedoch dein Selbstwertgefühl, zehrt deine begrenzte kognitive Bandbreite auf und verhindert nachhaltige Stabilität.</p>
 
       <h4>Der Realitätscheck</h4>
-      <p>Am System teilzunehmen fühlt sich oft wie ein Verrat an der eigenen Würde an, während Widerstand sofortige Sanktionen auslöst.</p>
+      <p>Am System teilzunehmen fühlt sich oft wie ein Verrat an der eigenen Würde an, während die Weigerung, eine zumutbare Anforderung ohne wichtigen Grund zu erfüllen, zu einer Kürzung deiner Leistung führen kann.</p>
 
       <h4>Die psychologische Belastung</h4>
       <p>Ein tiefes Gefühl der Ohnmacht und moralischen Verletzung.</p>
 
-      <h4>Wie man sie dekodiert (Handlungsstrategie)</h4>
+      <h4>Praktische Tipps</h4>
       <p>&bull; <strong>„Strategische Compliance“ praktizieren:</strong> Erfülle formale Verfahrenspflichten akribisch auf dem Papier, um Leistungskürzungen zu verhindern, während du deine innere Identität und deinen Selbstwert emotional von der Bewertung der Behörde abkoppelst.<br>
       &bull; <strong>Einen äußeren Schutzschild aufbauen:</strong> Nutze private Refugien wie WIEDER ICH und unabhängige Beratungsnetzwerke, um deine Erfahrungen zu entstigmatisieren und dir bewusst zu machen, dass bürokratische Reibung ein Strukturfehler der Institution ist – kein Spiegel deines persönlichen Wertes.</p>
     `
   },
   'trap-5': {
-    title: '5. Die Ortsabwesenheits-Falle (OAW – Reisen & Erreichbarkeit)',
+    title: '5. Das Ortsabwesenheits-Dilemma (OAW – Reisen & Erreichbarkeit)',
     body: `
-      <p>Um eine kurze mentale Pause einzulegen, Familie in einer anderen Stadt zu besuchen oder ein auswärtiges Vorstellungsgespräch wahrzunehmen, bist du gesetzlich verpflichtet, vorab eine Genehmigung (Ortsabwesenheit) beim Jobcenter einzuholen. Hältst du dich ohne Zustimmung außerhalb des näheren Bereichs auf, entfällt der Leistungsanspruch für die Zeit der Abwesenheit. Reine Wochenend- oder Feiertagsabwesenheiten brauchen keine Zustimmung, wenn du Post vor dem nächsten Werktag zur Kenntnis nehmen kannst (§ 4 ErreichbV). Seit Juli 2026 gilt außerdem: Wer trotz schriftlicher Belehrung über die Rechtsfolgen drei Meldetermine in Folge ohne wichtigen Grund versäumt, gilt als nicht erreichbar. Ab dem Folgemonat entfällt zunächst der Regelbedarf; meldest du dich in diesem Monat persönlich beim Jobcenter, giltst du als durchgehend erreichbar. Sonst entfallen alle Leistungen – auch für Miete und Krankenversicherung –, bis du dich persönlich meldest, längstens bis zum Ende des Bewilligungszeitraums.</p>
+      <p>Um eine kurze mentale Pause einzulegen, Familie in einer anderen Stadt zu besuchen oder ein auswärtiges Vorstellungsgespräch wahrzunehmen, bist du gesetzlich verpflichtet, vorab eine Zustimmung (Ortsabwesenheit) beim Jobcenter einzuholen. Hältst du dich ohne Zustimmung außerhalb des näheren Bereichs auf, entfällt der Leistungsanspruch für die Zeit der Abwesenheit. Reine Wochenend- oder Feiertagsabwesenheiten brauchen keine Zustimmung, wenn du Post vor dem nächsten Werktag zur Kenntnis nehmen kannst (§ 4 ErreichbV). Seit Juli 2026 gilt außerdem: Wer trotz schriftlicher Belehrung über die Rechtsfolgen drei Meldetermine in Folge ohne wichtigen Grund versäumt, gilt als nicht erreichbar. Ab dem Folgemonat entfällt zunächst der Regelbedarf; meldest du dich in diesem Monat persönlich beim Jobcenter, giltst du als durchgehend erreichbar. Sonst entfällt ab dem zweiten Monat der gesamte Leistungsanspruch – bis du dich persönlich meldest, längstens bis zum Ende des Bewilligungszeitraums (§ 7b Abs. 4 SGB II).</p>
 
       <h4>Der Realitätscheck</h4>
       <p>Dies erzeugt ein tiefes Gefühl der Eingesperrtheit und panoptischen Überwachung, wodurch das eigene Zuhause zu einer Kontrollstation wird.</p>
@@ -524,13 +659,13 @@ const essays = {
       <h4>Die psychologische Belastung</h4>
       <p>Angst vor Bewegungsfreiheit und Einschränkung der persönlichen Lebensgestaltung.</p>
 
-      <h4>Wie man sie dekodiert (Handlungsstrategie)</h4>
+      <h4>Praktische Tipps</h4>
       <p>&bull; <strong>OAW-Anträge rechtzeitig stellen:</strong> Reiche Anträge auf Ortsabwesenheit immer frühzeitig ein und begründe sie sachlich – die Zustimmung muss vor Reiseantritt vorliegen. Ohne wichtigen Grund sind in der Regel höchstens drei Wochen (21 Kalendertage) pro Kalenderjahr möglich; einen festen Anspruch darauf gibt es nicht.<br>
-      &bull; <strong>Schriftlichen Nachweis sichern:</strong> Verlasse dich niemals auf mündliche Zusagen; bestehe immer auf einer schriftlichen Bestätigung der Genehmigung, um rechtlich gegen spätere Streitigkeiten abgesichert zu sein.</p>
+      &bull; <strong>Schriftlichen Nachweis sichern:</strong> Verlasse dich niemals auf mündliche Zusagen; bestehe immer auf einer schriftlichen Bestätigung der Zustimmung, um rechtlich gegen spätere Streitigkeiten abgesichert zu sein.</p>
     `
   },
   'trap-6': {
-    title: '6. Die Sanktionsspirale & Widerspruchs-Falle',
+    title: '6. Die Sanktionsspirale & das Widerspruchs-Dilemma',
     body: `
       <p>Wenn eine verpasste Frist oder ein Missverständnis eine Leistungsminderung auslöst, verweist die Rechtsbehelfsbelehrung des Bescheids auf das Recht zum Widerspruch. Ein Widerspruch hat jedoch in vielen Fällen keine automatische aufschiebende Wirkung – was bedeutet, dass dein Geld für Miete oder Lebensmittel sofort gekürzt wird, während du monatelang auf eine Entscheidung wartest.</p>
 
@@ -540,16 +675,16 @@ const essays = {
       <h4>Die psychologische Belastung</h4>
       <p>Akute finanzielle Existenzangst und struktureller Zwang.</p>
 
-      <h4>Wie man sie dekodiert (Handlungsstrategie)</h4>
-      <p>&bull; <strong>Widerspruch fristgerecht einlegen:</strong> Lege innerhalb eines Monats nach Bekanntgabe des Bescheids schriftlich Widerspruch beim Jobcenter ein – erst dann kann das Sozialgericht die aufschiebende Wirkung anordnen.<br>
+      <h4>Praktische Tipps</h4>
+      <p>&bull; <strong>Widerspruch fristgerecht einlegen:</strong> Lege innerhalb eines Monats nach Bekanntgabe des Bescheids schriftlich Widerspruch beim Jobcenter ein. Weil ein Widerspruch gegen eine Leistungsminderung keine automatische aufschiebende Wirkung hat (§ 39 SGB II), kannst du beim Sozialgericht beantragen, sie anzuordnen (§ 86b SGG).<br>
       &bull; <strong>Einstweiligen Rechtsschutz beantragen (Eilrechtsschutz):</strong> Nutze bei unrechtmäßigen Kürzungen des Existenzminimums Eilanträge beim zuständigen Sozialgericht und beantrage dort die Anordnung der aufschiebenden Wirkung (§ 86b SGG).<br>
       &bull; <strong>Unabhängige Unterstützung einschalten:</strong> Wende dich sofort an Erwerbsloseninitiativen, Sozialberatungsstellen oder Fachanwält:innen für Sozialrecht, statt Bescheide allein anzufechten.</p>
     `
   },
   'trap-7': {
-    title: '7. Die Bedarfsgemeinschafts-Falle (Erzwungene Haushaltsannahme)',
+    title: '7. Das Bedarfsgemeinschafts-Dilemma (Erzwungene Haushaltsannahme)',
     body: `
-      <p>Wenn du mit einer neuen Partnerin oder einem neuen Partner zusammenziehst, kann das Jobcenter eine „Bedarfsgemeinschaft“ annehmen – was bedeutet, dass das Einkommen und Vermögen der anderen Person zur Deckung deines Bedarfs herangezogen wird und invasive Offenlegungen fremder Finanzdaten verlangt werden. Auch in Wohngemeinschaften fragen Jobcenter manchmal nach, ob eine Partnerschaft besteht.</p>
+      <p>Wenn du mit einer neuen Partnerin oder einem neuen Partner zusammenziehst, kann das Jobcenter eine „Bedarfsgemeinschaft“ annehmen – was bedeutet, dass das Einkommen und Vermögen der anderen Person zur Deckung deines Bedarfs herangezogen wird und invasive Offenlegungen fremder Finanzdaten verlangt werden.</p>
 
       <h4>Der Realitätscheck</h4>
       <p>Dies stellt natürliche menschliche Solidarität und gegenseitige Hilfe unter Verdacht und erschwert das Zusammenleben zum Sparen von Mietkosten.</p>
@@ -557,17 +692,17 @@ const essays = {
       <h4>Die psychologische Belastung</h4>
       <p>Eingriff in private Beziehungen und soziale Unterstützungsnetzwerke.</p>
 
-      <h4>Wie man sie dekodiert (Handlungsstrategie)</h4>
-      <p>&bull; <strong>Klare vertragliche Grenzen ziehen:</strong> Führe von Beginn an getrennte Untermietverträge, eigene Konten und getrenntes Wirtschaften (z. B. bei Lebensmitteln und Haushaltskasse).<br>
+      <h4>Praktische Tipps</h4>
+      <p>&bull; <strong>Finanzen klar trennen:</strong> Getrennte Konten, Verträge und Haushaltskassen helfen, deine Situation zu dokumentieren – schließen eine Bedarfsgemeinschaft aber nicht von selbst aus. Entscheidend sind die gesetzlichen Kriterien unten.<br>
       &bull; <strong>Die gesetzliche Vermutung kennen (§ 7 Abs. 3a SGB II):</strong> Bei Partnern wird ein gegenseitiger Einstehenswille vermutet, wenn sie länger als ein Jahr zusammenleben, mit einem gemeinsamen Kind zusammenleben, Kinder oder Angehörige im Haushalt versorgen oder über Einkommen oder Vermögen des anderen verfügen dürfen. Eine reine Wohngemeinschaft ohne Partnerschaft ist keine Bedarfsgemeinschaft; lass dich beraten, wenn eine Partnerschaft unterstellt wird.</p>
     `
   },
   'trap-8': {
-    title: '8. Die Schonvermögens- & Offenlegungs-Falle',
+    title: '8. Das Schonvermögens- & Offenlegungs-Dilemma',
     body: `
-      <p>Obwohl es gesetzliche Freibeträge für geschütztes Vermögen (Schonvermögen) gibt, erfordert der Nachweis, dass deine bescheidenen Ersparnisse oder ein älteres Fahrzeug unter den Grenzen liegen, die Vorlage lückenloser historischer Kontoauszüge (in der Regel der letzten 3 Monate), wobei jede kleine Buchung misstrauisch hinterfragt wird.</p>
+      <p>Obwohl es gesetzliche Freibeträge für geschütztes Vermögen (Schonvermögen) gibt, erfordert der Nachweis, dass deine bescheidenen Ersparnisse unter den Grenzen liegen, die Vorlage von Kontoauszügen, in der Regel der letzten 3 Monate, und einzelne Buchungen können hinterfragt werden.</p>
 
-      <p>Für Bewilligungszeiträume, die ab dem 1. Juli 2026 beginnen, gibt es beim Vermögen keine Karenzzeit mehr. Geschützt ist ein altersabhängiger Freibetrag pro Person: unter 30 Jahren 5.000 €, ab 30 Jahren 10.000 €, ab 40 Jahren 12.500 €, ab 50 Jahren 20.000 €. Für selbstgenutztes Wohneigentum gilt weiterhin eine Karenzzeit.</p>
+      <p>Für Bewilligungszeiträume, die ab dem 1. Juli 2026 beginnen, gibt es beim Vermögen keine Karenzzeit mehr. Geschützt ist ein altersabhängiger Freibetrag pro Person: unter 30 Jahren 5.000 €, ab 30 Jahren 10.000 €, ab 40 Jahren 12.500 €, ab 50 Jahren 20.000 €. Nicht ausgeschöpfte Freibeträge einer Person der Bedarfsgemeinschaft können auf eine andere übertragen werden (§ 12 Abs. 2 SGB II). Für selbstgenutztes Wohneigentum gilt weiterhin eine Karenzzeit.</p>
 
       <h4>Der Realitätscheck</h4>
       <p>Es zwingt dich dazu, jeden verbliebenen Rest persönlicher Unabhängigkeit und privater Finanzgeschichte offenzulegen.</p>
@@ -575,16 +710,52 @@ const essays = {
       <h4>Die psychologische Belastung</h4>
       <p>Beschämung und der Verlust grundlegender finanzieller Privatsphäre.</p>
 
-      <h4>Wie man sie dekodiert (Handlungsstrategie)</h4>
+      <h4>Praktische Tipps</h4>
       <p>&bull; <strong>Saubere Nachweise vorbereiten:</strong> Ordne und erläutere regelmäßige Überweisungen oder einmalige Zuwendungen auf Kontoauszügen vorab sachlich, um Rückfragen und Verzögerungen zu minimieren.<br>
-      &bull; <strong>Datenschutzrechte kennen:</strong> Informiere dich darüber, welche nicht leistungsrelevanten Ausgabendetails (z. B. Empfängernamen bei Kleinbeträgen oder sensible Daten zu Parteien, Gewerkschaften oder Gesundheit) nach Datenschutzvorgaben geschwärzt werden dürfen. Beträge und Einnahmen dürfen nicht geschwärzt werden.</p>
+      &bull; <strong>Datenschutzrechte kennen:</strong> Bei Ausgaben darfst du den Empfänger schwärzen, wo er sensible Informationen verraten würde – zum Beispiel Zahlungen an Parteien, Gewerkschaften oder Religionsgemeinschaften (Bundessozialgericht, B 14 AS 45/07 R). Die Beträge müssen sichtbar bleiben.</p>
+    `
+  },
+  'trap-9': {
+    title: '9. Das Wohnkosten-Dilemma (Kosten der Unterkunft)',
+    body: `
+      <p>Im ersten Jahr des Leistungsbezugs (Karenzzeit) werden deine tatsächlichen Wohnkosten anerkannt – seit Juli 2026 allerdings nur bis zum Anderthalbfachen des vor Ort als angemessen geltenden Betrags. Nach diesem Jahr werden Kosten oberhalb der Angemessenheit nur so lange übernommen, wie es nicht möglich oder nicht zumutbar ist, sie zu senken – durch Umzug, Untervermietung oder auf andere Weise –, in der Regel längstens sechs Monate (§ 22 Abs. 1 SGB II).</p>
+      <p>Ziehst du um, werden unangemessen hohe Kosten der neuen Wohnung nur übernommen, wenn die Behörde vorher eine schriftliche Zusicherung gegeben hat (§ 22 Abs. 4 SGB II).</p>
+
+      <h4>Der Realitätscheck</h4>
+      <p>Von dir wird verlangt, deine Wohnkosten zu senken, während günstigere Wohnungen sehr schwer zu finden sein können – und ein Umzug selbst muss vorher genehmigt werden.</p>
+
+      <h4>Die psychologische Belastung</h4>
+      <p>Angst, die eigene Wohnung zu verlieren, und das Gefühl, für einen Wohnungsmarkt verantwortlich gemacht zu werden, den du nicht beeinflussen kannst.</p>
+
+      <h4>Praktische Tipps</h4>
+      <p>&bull; <strong>Deine Suche dokumentieren:</strong> Das Gesetz verlangt eine Senkung der Kosten nur, wenn sie möglich und zumutbar ist. Schriftliche Aufzeichnungen über deine Wohnungssuche helfen dir zu zeigen, wenn es nicht möglich war. (Ein Tipp, keine gesetzliche Pflicht.)<br>
+      &bull; <strong>Erst die Zusicherung:</strong> Unterschreibe nie einen neuen Mietvertrag, bevor du die schriftliche Zusicherung des Jobcenters hast.<br>
+      &bull; <strong>Früh Beratung holen:</strong> Wenn du aufgefordert wirst, deine Kosten zu senken, wende dich an eine unabhängige Beratungsstelle (siehe „Wo du empathische, nicht-strafende Hilfe findest“).</p>
+    `
+  },
+  'trap-10': {
+    title: '10. Das Frührenten-Dilemma (vorrangige Leistungen)',
+    body: `
+      <p>Wer Grundsicherungsgeld bezieht, muss andere Sozialleistungen beantragen, die den Bedarf verringern oder beenden würden (§ 12a SGB II). Vor Vollendung des 63. Lebensjahres kann niemand verpflichtet werden, eine vorzeitige Altersrente in Anspruch zu nehmen. Vom 1. Januar 2023 bis zum 31. Dezember 2026 kann niemand verpflichtet werden, überhaupt eine vorzeitige Altersrente in Anspruch zu nehmen.</p>
+      <p>Nach geltendem Recht endet dieser Schutz am 31. Dezember 2026. Das Bundesministerium für Arbeit und Soziales hat erklärt, die Pflicht solle dauerhaft abgeschafft werden, doch mit Stand 5. Dezember 2026 ist § 12a SGB II nicht geändert. Eine vorzeitige Altersrente wird für jeden Monat des früheren Beginns um 0,3 % gekürzt (§ 77 SGB VI); nach Angaben der Deutschen Rentenversicherung gilt dieser Abschlag für die gesamte Bezugsdauer der Rente.</p>
+      <p>Ein Widerspruch gegen die Aufforderung, eine vorrangige Leistung zu beantragen, hat keine aufschiebende Wirkung (§ 39 SGB II).</p>
+
+      <h4>Der Realitätscheck</h4>
+      <p>Eine kurzfristige Ersparnis für das System kann für dich ein dauerhaft geringeres Einkommen bedeuten.</p>
+
+      <h4>Die psychologische Belastung</h4>
+      <p>Unsicherheit über deine Zukunft und das Gefühl, dass über deinen Ruhestand für dich entschieden wird.</p>
+
+      <h4>Praktische Tipps</h4>
+      <p>&bull; <strong>Die aktuelle Rechtslage prüfen:</strong> Diese Regel kann sich bald ändern. Prüfe den aktuellen Stand, bevor du dich darauf verlässt.<br>
+      &bull; <strong>Sofort Beratung holen:</strong> Wenn du aufgefordert wirst, eine vorzeitige Rente zu beantragen, wende dich sofort an eine unabhängige Beratungsstelle oder an deine Rentenversicherung (Deutsche Rentenversicherung) – ein Widerspruch allein hält die Aufforderung nicht auf.</p>
     `
   },
   'essay-1': {
     title: '1. Als Fallnummer behandelt werden: Die Mechanik institutioneller Entfremdung',
     body: `
       <p>Wenn eine Institution dauerhaft mit dir als Verwaltungsobjekt statt als Mensch interagiert, entsteht ein dokumentierter Zustand sozialer Entfremdung. Sich emotional zurückzuziehen ist mit der Zeit keine Apathie – es ist die Art und Weise, wie sich der Geist schützt, wenn grundlegende menschliche Anerkennung fehlt.</p>
-      
+
       <h4>Was die Forschung zeigt</h4>
       <p>In der Soziologie und Organisationspsychologie (aufbauend auf Max Webers grundlegenden Theorien zur Bürokratisierung (1922), Michael Lipskys Forschung zu <em>Street-Level Bureaucracy</em> (1980) und modernen Institutionskritiken wie denen von David Graeber (2015)) sind große Verwaltungsapparate auf Skalierbarkeit, Einheitlichkeit und Kontrolle ausgelegt. Um Tausende von Fällen effizient zu bearbeiten, müssen menschliche Variablen – wie persönliche Geschichte, emotionaler Zustand, Würde und individuelle Lebensumstände – herausgefiltert werden, sodass nur eine kalte numerische Akte übrig bleibt.</p>
       <p>Wenn Menschen fortlaufend entpersonalisierten Interaktionen ausgesetzt sind, in denen sie rein als Datenpunkte oder Compliance-Risiken behandelt werden, löst dies relationalen Stress aus. Das menschliche Gehirn ist biologisch auf wechselseitige Anerkennung angelegt – wir stabilisieren unser Selbstbild dadurch, wie andere uns ansehen und auf uns reagieren.</p>
@@ -595,13 +766,13 @@ const essays = {
     `
   },
   'essay-2': {
-    title: '2. „Und, was machst du beruflich?“: Das kulturelle Gewicht des Berufsstatus',
+    title: '9. „Und, was machst du beruflich?“: Das kulturelle Gewicht des Berufsstatus',
     body: `
-      <p>Keine Standardantwort parat zu haben, löst eine unmittelbare soziale Bedrohungsreaktion aus. Das Unbehagen rührt von der unausgesprochenen kulturellen Regel her, die eine Berufsbezeichnung mit dem Recht eines Menschen gleichsetzt, Raum einzunehmen.</p>
+      <p>Keine Standardantwort parat zu haben, kann sich wie eine soziale Bedrohung anfühlen. Das Unbehagen rührt von der unausgesprochenen kulturellen Regel her, die eine Berufsbezeichnung mit dem Recht eines Menschen gleichsetzt, Raum einzunehmen.</p>
 
       <h4>Was die Forschung zeigt</h4>
-      <p>Der Soziologe Erving Goffman zeigte in seinem wegweisenden Werk <em>Stigma</em> (1963) – ergänzt durch Marie Jahodas Analyse der latenten Statusfunktion von Arbeit sowie Robert Walkers internationaler Forschung zu <em>The Shame of Poverty</em> (2014) – und seinen Studien zur Selbstdarstellung im Alltag, wie tief moderne Identität an soziale Skripte gebunden ist. In industrialisierten Marktgesellschaften fungiert Erwerbsarbeit als primäre Eintrittskarte für höfliche Konversation. Wenn jemand nach deinem Beruf fragt, fragt er selten nur nach deinen täglichen Aufgaben – er prüft im Schnelldurchlauf deine soziale Verlässlichkeit, deine Klassenzugehörigkeit und deinen moralischen Beitrag.</p>
-      <p>Wenn ein Mensch diese erwartete kulturelle Abkürzung nicht liefern kann, entsteht sofortige Reibung. Das Nervensystem interpretiert diese soziale Abweichung als Bedrohung und schüttet Stresshormone aus, weil kulturelle Konditionierung uns lehrt, dass Nicht-Produktion sozialem Ausschluss gleichkommt.</p>
+      <p>Der Soziologe Erving Goffman zeigte in seinem wegweisenden Werk <em>Stigma</em> (1963) – ergänzt durch Marie Jahodas Analyse der latenten Statusfunktion von Arbeit sowie Robert Walkers internationaler Forschung zu <em>The Shame of Poverty</em> (2014) – und seinen Studien zur Selbstdarstellung im Alltag, wie tief moderne Identität an soziale Skripte gebunden ist. Eine mögliche Lesart: In industrialisierten Marktgesellschaften funktioniert Erwerbsarbeit oft wie eine Eintrittskarte für höfliche Konversation. Wenn jemand nach deinem Beruf fragt, fragt er selten nur nach deinen täglichen Aufgaben – er prüft im Schnelldurchlauf deine soziale Verlässlichkeit, deine Klassenzugehörigkeit und deinen moralischen Beitrag.</p>
+      <p>Wenn ein Mensch diese erwartete kulturelle Abkürzung nicht liefern kann, kann Reibung entstehen. Das kann sich wie eine Bedrohung anfühlen, weil viele von uns gelernt haben, dass nicht zu produzieren bedeutet, nicht dazuzugehören.</p>
 
       <h4>Warum das Unbehagen der Kultur gehört, nicht dir</h4>
       <p>Die Anspannung bei lockerem Smalltalk bedeutet nicht, dass du sozial unfähig bist; sie bedeutet, dass du sensibel auf eine willkürliche kulturelle Erzählung reagierst, die wirtschaftlichen Output mit menschlichem Wert verwechselt. Über Jahrhunderte hinweg wurde menschlicher Wert an Gemeinschaftszugehörigkeit, Fürsorge, Kreativität und Ausdauer gemessen – nicht an Jobtiteln.</p>
@@ -609,17 +780,18 @@ const essays = {
     `
   },
   'essay-3': {
-    title: '3. Post nicht öffnen können: Die Neurobiologie der Vermeidung',
+    title: '7. Post nicht öffnen können: Warum der Umschlag zu bleibt',
     body: `
-      <p>In der Stresspsychologie konditioniert eine unvorhersehbare Bedrohung, die sich nicht leicht kontrollieren lässt, das Nervensystem darauf zu reagieren, noch bevor man weiß, was im Umschlag steckt. Den Brief beiseitezulegen ist ein Vermeidungsreflex – das Nervensystem blockiert vorübergehend eine erwartete Überlastung, wenn die mentalen Reserven bereits erschöpft sind.</p>
+      <p>Ein behördlicher Brief kann mehr bedeuten als eine Information: eine Frist, eine Forderung, möglichen Geldverlust, eine Sanktion oder ein weiteres Problem, das sich unmöglich zu bewältigen anfühlt.</p>
+      <p>Den Umschlag zu meiden kann vorübergehend Erleichterung bringen. Doch die Ungewissheit bleibt und wächst oft weiter. Der Brief wird umso beängstigender, je länger er ungeöffnet liegt.</p>
 
       <h4>Was die Forschung zeigt</h4>
-      <p>Die Trauma- und Stresspsychophysiologie – insbesondere Bruce McEwens Konzept der <em>allostatischen Last</em> (1998) sowie Forschung zu unkontrollierbaren Stressoren – zeigt: Wenn ein Mensch chronischen, unvorhersehbaren und folgenreichen Forderungen einer Autorität ausgesetzt ist (wie einem Jobcenter, Wohnungsamt oder Inkassobüro), schaltet die Amygdala des Gehirns in einen dauerhaften Zustand der Hypervigilanz. Jeder behördliche Brief trägt die statistische Wahrscheinlichkeit schlechter Nachrichten in sich – eine Sanktion, eine verpasste Frist, eine Rückforderung oder ein invasiver Fragebogen.</p>
-      <p>Wenn dein Nervensystem bereits nahe an seiner Belastungsgrenze arbeitet, löst das Öffnen eines Umschlags eine akute Kampf-Flucht-Erstarrungs-Reaktion aus. Einzufrieren oder den Brief wegzulegen ist keine Prokrastination; es ist eine unwillkürliche physiologische Notbremse. Das Gehirn kalkuliert, dass die aktuelle mentale Bandbreite keinen weiteren Schlag verkraftet, und verriegelt die Tür, um dich vor einer akuten Dekompensation zu schützen.</p>
+      <p>Die Stressforschung beschreibt, wie lang anhaltende, schwer kontrollierbare Anforderungen die Stresssysteme des Körpers mit der Zeit belasten – Bruce McEwen nannte diesen Verschleiß <em>allostatische Last</em> (1998). Richard Lazarus und Susan Folkman (1984) beschreiben Stress als etwas, das entsteht, wenn Anforderungen als größer erlebt werden als die eigenen Ressourcen.</p>
+      <p>Und manchmal wird schon das Öffnen eines Briefes schwer. Nicht, weil es der Person egal ist, sondern weil der Brief eine weitere Forderung, eine weitere Frist, eine weitere Bedrohung für ein ohnehin brüchiges Gefühl von Sicherheit enthalten könnte. Ihn zu meiden kann einen Moment der Erleichterung bringen, während die Ungewissheit weiter wächst. Das ist weder Faulheit noch Gleichgültigkeit. Es kann eine sehr menschliche Reaktion auf anhaltenden Druck sein.</p>
 
       <h4>Mitgefühl für die eigenen Reaktionen zurückgewinnen</h4>
-      <p>Sich dafür zu schämen, einen Umschlag nicht zu öffnen, fügt einem bereits überlasteten Nervensystem sekundären Stress hinzu. Zu verstehen, dass Vermeidung ein physischer Überlebensreflex ist, verändert alles: Du bist nicht schwach; dein Nervensystem ist schlicht erschöpft davon, ständig auf den nächsten Aufprall gefasst zu sein.</p>
-      <p><strong>Ein Gedanke zum Mitnehmen:</strong> Gib dir die Erlaubnis innezuhalten. Wenn du diesen Brief schließlich öffnest – ob heute, morgen oder wenn du dir Unterstützung geholt hast –, tu es behutsam, in dem Wissen, dass das Zögern die Art deines Körpers war, dich zu schützen, bis du die Kraft zum Hinsehen hattest.</p>
+      <p>Sich dafür zu schämen, einen Umschlag nicht zu öffnen, fügt einer ohnehin schweren Last weiteren Stress hinzu. Vermeidung als Reaktion auf anhaltenden Druck zu verstehen, kann diese Scham lindern: Du bist nicht schwach – du bist schon lange auf den nächsten Aufprall gefasst.</p>
+      <p><strong>Ein Gedanke zum Mitnehmen:</strong> Gib dir die Erlaubnis innezuhalten. Wenn du diesen Brief schließlich öffnest – ob heute, morgen oder wenn du dir Unterstützung geholt hast –, tu es behutsam, in dem Wissen, dass das Zögern eine Art war, dich zu schützen, bis du die Kraft zum Hinsehen hattest.</p>
     `
   },
   'essay-4': {
@@ -637,13 +809,13 @@ const essays = {
     `
   },
   'essay-5': {
-    title: '5. Jahre voller Bewerbungen und Absagen: Die Falle der erlernten Hilflosigkeit',
+    title: '8. Jahre voller Bewerbungen und Absagen: Die Falle der erlernten Hilflosigkeit',
     body: `
-      <p>Wenn anhaltende Anstrengung dauerhaft kein vorhersehbares Ergebnis bringt, führt dies in der Psychologie zur erlernten Hilflosigkeit – einem Zustand, in dem das Gehirn die Motivation herunterfährt, um Energie vor vergeblicher Mühe zu sparen. Schließlich wird äußere Ablehnung verinnerlicht und untergräbt das grundlegende Gefühl der Selbstwirksamkeit.</p>
+      <p>Wenn anhaltende Anstrengung dauerhaft kein vorhersehbares Ergebnis bringt, nennt die Psychologie die Folge erlernte Hilflosigkeit – einen Zustand, in dem die Motivation sinkt, nachdem Anstrengung wiederholt keinen Unterschied zu machen scheint. Schließlich wird äußere Ablehnung verinnerlicht und untergräbt das grundlegende Gefühl der Selbstwirksamkeit.</p>
 
       <h4>Was die Forschung zeigt</h4>
-      <p>Die von Martin Seligman begründete Theorie der erlernten Hilflosigkeit (1975; weiterentwickelt mit Steven Maier, 2016), Albert Banduras Forschung zur Selbstwirksamkeit (1997) sowie die Metaanalyse von Paul &amp; Moser (2009) zu den psychischen Folgen anhaltender Erwerbslosigkeit erklärt, wie lebende Systeme auf nicht-kontingente Umgebungen reagieren – also Situationen, in denen dein Handeln keinen verlässlichen Einfluss auf das Ergebnis hat. Wenn du Hunderte individueller Bewerbungen verschickst, Ghosting, automatisierte Absagen und oberflächliche Gespräche erlebst, registriert dein Gehirn ein klares Muster: Anstrengung führt nicht zu Belohnung.</p>
-      <p>Um einen totalen psychischen Zusammenbruch zu verhindern, passt sich das Gehirn an, indem es Motivation und Erwartungshaltung drosselt. Das ist kein moralischer Verfall, sondern eine schützende Dämpfung von Hoffnung, die den wiederholten Schmerz der Ablehnung abfedern soll.</p>
+      <p>Die von Martin Seligman begründete Theorie der erlernten Hilflosigkeit (1975; weiterentwickelt mit Steven Maier, 2016), Albert Banduras Forschung zur Selbstwirksamkeit (1997) sowie die Metaanalyse von Paul &amp; Moser (2009) zu den psychischen Folgen anhaltender Erwerbslosigkeit beschreiben, wie Menschen auf Situationen reagieren, in denen ihr Handeln keinen verlässlichen Einfluss auf das Ergebnis hat. Wenn du Hunderte individueller Bewerbungen verschickst und Ghosting, automatisierte Absagen und oberflächliche Gespräche erlebst, ist es nachvollziehbar, daraus zu schließen, dass Anstrengung nicht zu Belohnung führt.</p>
+      <p>Motivation und Erwartungen können dadurch sinken. Das ist kein moralisches Versagen, sondern eine nachvollziehbare Reaktion auf wiederholte Enttäuschung.</p>
 
       <h4>Deine Handlungsfähigkeit zurückerobern</h4>
       <p>Wenn der Arbeitsmarkt wie eine Blackbox funktioniert, verinnerlicht man Absagen leicht. Erinnere dich daran, dass Bewerbungsalgorithmen, Altersdiskriminierung, Lebenslauffilter und wirtschaftliche Reibungen nichts mit deinen tatsächlichen Fähigkeiten oder Talenten zu tun haben.</p>
@@ -651,7 +823,7 @@ const essays = {
     `
   },
   'essay-6': {
-    title: '6. Isolation: Das stille Schrumpfen der sozialen Welt',
+    title: '5. Isolation: Das stille Schrumpfen der sozialen Welt',
     body: `
       <p>Langzeitarbeitslosigkeit verengt unmerklich die soziale Welt eines Menschen – sowohl weil Teilhabe Geld kostet als auch weil unsere Kultur Erwerbslosigkeit stark stigmatisiert. Soziologen beobachten, dass stigmatisierte Erfahrungen oft zur Selbstisolation führen: Menschen ziehen sich zurück, um ungebetenen Ratschlägen, subtilen Vergleichen oder ständigen Erklärungen gegenüber Freunden aus dem Weg zu gehen, deren Alltag in einer völlig anderen Spur verläuft.</p>
 
@@ -665,7 +837,7 @@ const essays = {
     `
   },
   'essay-7': {
-    title: '7. Wenn das Jobcenter dein ganzes Leben bestimmt: Administrative Bandbreiten-Taxierung',
+    title: '2. Wenn das Jobcenter dein ganzes Leben bestimmt: Administrative Bandbreiten-Taxierung',
     body: `
       <p>Die Forschung zur kognitiven Belastung zeigt: Wenn Überleben und Regelkonformität jeden Tag den Vordergrund des Geistes einnehmen, wird die Kapazität des Gehirns für Neugier, Kreativität oder langfristiges Denken verdrängt. In ständiger administrativer Alarmbereitschaft zu leben, lässt kaum Bandbreite für irgendetwas außerhalb des Systems.</p>
 
@@ -679,7 +851,7 @@ const essays = {
     `
   },
   'essay-8': {
-    title: '8. Die Niedriglohn-Falle (Arbeiten für wenige Euro): Die rationale Ökonomie von Zeit und Überleben',
+    title: '6. Das Niedriglohn-Dilemma (Arbeiten für wenige Euro): Die rationale Ökonomie von Zeit und Überleben',
     body: `
       <p>Wenn schlecht bezahlte Jobs nach Abzug von Fahrt- und sonstigen Kosten oft nur einen geringen finanziellen Vorteil gegenüber der Grundsicherung bieten, stehen Menschen vor einem harten ökonomischen Dilemma: sich in erschöpfender Arbeit für einen verschwindend geringen Nettogewinn aufzureiben oder die eigene Zeit zu bewahren, während man finanziell genauso prekär dasteht. Dieser Konflikt ist eine rationale ökonomische Kalkulation, kein Mangel an Fleiß.</p>
 
@@ -693,17 +865,34 @@ const essays = {
     `
   },
   'essay-9': {
-    title: '9. Die Hochseil-Realität: Leben ohne Sicherheitspuffer',
+    title: '3. Die Hochseil-Realität: Leben ohne Sicherheitspuffer',
     body: `
-      <p>Für Menschen mit finanziellen Rücklagen oder Sicherheitsnetzen ist ein Fehler, eine verpasste Frist oder ein gescheitertes Vorstellungsgespräch eine Unannehmlichkeit – eine vorübergehende Bodenwelle. In einem Prekaritätssystem hingegen sind die finanziellen und administrativen Strafen asymmetrisch: Ein einziger Fehltritt kann sofort eine existenzielle Krise auslösen. Die Knappheitsforschung zeigt, dass ein Leben ohne Sicherheitsnetz zu chronischer Hypervigilanz zwingt, weil jede Routineentscheidung maximale Risiken birgt. Zu erwarten, dass jemand entspannt oder optimistisch bleibt, während er ohne Netz über ein Hochseil balanciert, ignoriert die Realität eines Lebens ohne Puffer.</p>
+      <p>Für Menschen mit finanziellen Rücklagen oder Sicherheitsnetzen ist ein Fehler, eine verpasste Frist oder ein gescheitertes Vorstellungsgespräch eine Unannehmlichkeit – eine vorübergehende Bodenwelle. In einem Prekaritätssystem hingegen sind die finanziellen und administrativen Strafen asymmetrisch: Ein einziger Fehltritt kann sofort eine existenzielle Krise auslösen.</p>
+      <p>Ein Leben ohne Puffer bedeutet, ohne Spielraum für Fehler zu leben. Wenn jeder Euro schon verplant ist, kann selbst eine kleine unerwartete Ausgabe die Stabilität eines ganzen Monats gefährden. Der Kopf hat kaum Gelegenheit abzuschalten. Er bleibt wachsam und rechnet mit der nächsten Rechnung, dem nächsten Brief, der nächsten Frist oder Entscheidung, die eine ohnehin schwierige Lage verschlimmern könnte. Diese ständige Bereitschaft kann zu einer Form chronischer Hypervigilanz werden.</p>
+      <p>Zu erwarten, dass jemand entspannt oder optimistisch bleibt, während er ohne Netz über ein Hochseil balanciert, ignoriert die Realität eines Lebens ohne Puffer.</p>
 
       <h4>Was die Forschung zeigt</h4>
-      <p>Risikoasymmetrie ist eines der prägenden Merkmale wirtschaftlicher Prekarität (dokumentiert u. a. in der Knappheitsforschung von Mullainathan &amp; Shafir sowie in IAB-Studien zu den materiellen und psychosozialen Folgen von Leistungsminderungen im SGB II). Wohlhabende oder abgesicherte Menschen können Schocks abfedern – eine Autopanne, eine Arztrechnung, eine verspätete Zahlung –, ohne dass sich ihr Lebensweg ändert. Für jemanden ohne finanzielle Reserven löst exakt derselbe Schock Wohnungsverlust, Stromsperren, Schuldenspiralen und behördliche Sanktionen aus.</p>
-      <p>Diese ständige Konfrontation mit katastrophalen Konsequenzen hält das Nervensystem in einem dauerhaften Alarmzustand. Hypervigilanz ist die rationale Anpassung des Gehirns an eine Umgebung, in der ein einziger Fehler unbegrenzte negative Folgen hat.</p>
+      <p>Risikoasymmetrie ist eines der prägenden Merkmale wirtschaftlicher Prekarität (siehe u. a. die Knappheitsforschung von Mullainathan &amp; Shafir, 2013). Wohlhabende oder abgesicherte Menschen können Schocks abfedern – eine Autopanne, eine Arztrechnung, eine verspätete Zahlung –, ohne dass sich ihr Lebensweg ändert. Für jemanden ohne finanzielle Reserven kann derselbe Schock zu Mietrückständen, Stromsperren, Schulden und weiteren Schwierigkeiten mit Behörden führen.</p>
+      <p>In einer solchen Lage ständig auf der Hut zu sein, ist nachvollziehbar: Wenn etwas zu übersehen ernste Folgen haben kann, ist Wachsamkeit sinnvoll.</p>
 
       <h4>Die Erwartung von Gelassenheit loslassen</h4>
       <p>Wenn du dich ständig unter Strom fühlst, liegt das daran, dass dein Alltag das Balancieren auf einem Drahtseil ohne Netz erfordert. Von dir selbst zu erwarten, dich in einer Null-Puffer-Zone unbeschwert zu fühlen, ist so, als würde man jemanden bitten, sich zu entspannen, während er unter Wasser die Luft anhält.</p>
       <p><strong>Ein Gedanke zum Mitnehmen:</strong> Deine Wachsamkeit ist ein Zeugnis deiner Ausdauer. Du hast bisher jeden hochriskanten Moment mit deinem Verstand und deiner Widerstandskraft überstanden. Sei sanft mit dir selbst – du verdienst ein Sicherheitsnetz.</p>
+    `
+  },
+  'essay-10': {
+    title: '10. Nicht beantragen, was dir zusteht: Wenn Scham und Papierkram im Weg stehen',
+    body: `
+      <p>Viele Menschen, die Anspruch auf Unterstützung haben, stellen nie einen Antrag. Die Forschung nennt fehlendes Wissen, geringe Beträge, Stigma und komplizierte Verfahren als Gründe. Zurückhaltung ist eine häufige Reaktion auf Scham und Papierkram – kein persönliches Versagen.</p>
+
+      <h4>Was die Forschung zeigt</h4>
+      <p>Eine DIW-Studie (Buslei, Geyer, Haan &amp; Harnisch, 2019) schätzt, dass rund 60 Prozent der Menschen mit Anspruch auf Grundsicherung im Alter diese nicht in Anspruch nehmen – etwa 625.000 Haushalte. Die Autor:innen vermuten vier Gründe: fehlendes Wissen über den Anspruch, geringe Beträge, Stigma und Komplexität. Haushalte, die ihren Anspruch nicht nutzen, könnten ihr Einkommen im Durchschnitt um fast 30 Prozent erhöhen. Diese Zahlen gelten für ältere Menschen; sie zeigen nicht, wie viele Menschen im Erwerbsalter auf Grundsicherungsgeld verzichten.</p>
+      <p>Für die Grundsicherung für Arbeitsuchende fand eine IAB-Studie (Bruckmeier, Pauser, Walwei &amp; Wiemers, 2013), dass die Nichtinanspruchnahme auch nach der Hartz-IV-Reform noch in erheblichem Umfang besteht.</p>
+      <p>Die Forschung zu Verwaltungslasten (Moynihan, Herd &amp; Harvey, 2015) erklärt, warum: Der Umgang mit dem Staat kostet Zeit, um die Regeln zu lernen, Aufwand, um sie zu befolgen, und psychische Belastung wie Stigma.</p>
+
+      <h4>Ein Recht, kein Gefallen</h4>
+      <p>Die DIW-Forscher:innen empfehlen einfachere Antragsverfahren und, um Stigma entgegenzuwirken, den Rechtsanspruch auf die Leistung zu betonen. Dein Antrag wirkt auf den Ersten des Monats zurück, in dem du ihn stellst, und die Behörde muss dir helfen, einen klaren und vollständigen Antrag zu stellen (siehe „Kenne deine Rechte“).</p>
+      <p><strong>Ein Gedanke zum Mitnehmen:</strong> Unterstützung, die dir zusteht, ist ein Recht, kein Gefallen. Sie in Anspruch zu nehmen, sagt nichts über deinen Wert – es bedeutet nur, dass das System tut, wofür es da ist.</p>
     `
   }
 };
@@ -733,20 +922,32 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeModal();
 });
 
-document.getElementById('saveTxt').addEventListener('click', () => {
-  const text = document.getElementById('thought').value;
-  if (!text.trim()) return;
-  const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'wieder-ich-notizen.txt';
-  a.click();
-  URL.revokeObjectURL(url);
-});
-
-document.getElementById('clearAll').addEventListener('click', () => {
-  document.getElementById('thought').value = '';
+// Die ersten 4 Karten eines Bereichs zeigen; der Rest öffnet sich per Button
+document.querySelectorAll('.grid[data-limit]').forEach((grid, i) => {
+  const limit = parseInt(grid.dataset.limit, 10);
+  const tiles = Array.from(grid.children);
+  if (tiles.length <= limit) return;
+  tiles.forEach((t, n) => { if (n >= limit) t.classList.add('extra'); });
+  if (!grid.id) grid.id = 'tilegrid-' + i;
+  grid.classList.add('collapsed');
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'more-btn';
+  btn.setAttribute('aria-controls', grid.id);
+  const hidden = tiles.length - limit;
+  const set = (open) => {
+    grid.classList.toggle('collapsed', !open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? 'Weniger anzeigen' : 'Alle {n} weiteren anzeigen'.replace('{n}', hidden);
+  };
+  set(false);
+  btn.addEventListener('click', () => {
+    const open = grid.classList.contains('collapsed');
+    set(open);
+    if (open) { const first = tiles[limit]; if (first.tagName === 'BUTTON') first.focus(); }
+    else { grid.closest('section').scrollIntoView({behavior: 'smooth'}); }
+  });
+  grid.after(btn);
 });
 
 function openLegal(){var h=location.hash.slice(1);if(h==='impressum'||h==='datenschutz'){var d=document.getElementById(h);if(d){d.open=true;d.scrollIntoView();}}}
