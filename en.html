@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f5f1e9">
 <title>WIEDER ICH – You are more than your case file</title>
-<link rel="alternate" hreflang="de" href="https://wieterich.github.io/">
-<link rel="alternate" hreflang="en" href="https://wieterich.github.io/en.html">
+<link rel="alternate" hreflang="de" href="https://wieder-ich.com/">
+<link rel="alternate" hreflang="en" href="https://wieder-ich.com/en.html">
 <style>
 :root{--paper:#f5f1e9;--card:#fffdf8;--ink:#26332f;--muted:#66716b;--green:#31594c;--sage:#e3ebe3;--clay:#eadbd0;--line:#dcded5;--gold:#b78b52}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -90,7 +90,7 @@ h2.h2-small{font:600 1.25rem/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-se
   <div class="hero" id="start">
     <h1>You are more than your case file.</h1>
     <p class="lead">Long-term unemployment and bureaucratic dependency are not merely administrative hurdles. They change how you think about yourself, how your nervous system reacts to everyday life, and how much room is left to simply be a human being.</p>
-    <p>WIEDER ICH is a free, independent digital platform that looks at the psychological, social and economic effects of long-term unemployment, financial scarcity and bureaucratic dependency. There are no motivational speeches here, no performance ratings, no to-do lists and no connection whatsoever to any government authority.</p>
+    <p>WIEDER ICH is a free, independent digital platform that offers support with navigating the psychological, social and economic effects of long-term unemployment, financial scarcity and bureaucratic dependency. There are no motivational speeches here, no performance ratings, no to-do lists and no connection whatsoever to any government authority.</p>
   </div>
 
   <section id="mechanisms">
@@ -211,7 +211,7 @@ h2.h2-small{font:600 1.25rem/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-se
       <div class="eyebrow">Decoding the system</div>
       <h2>Where the rules clash</h2>
       <p>If you have ever felt that the rules contradict each other, or that every option seems to carry a risk, you are not imagining it. Some rules pull in different directions – the situations below show where. Click one to read why it happens – and some practical tips.</p>
-      <p class="small"><em>General information, not legal advice for individual cases. Legal status: 1 July 2026.</em></p>
+      <p class="small"><em>General information, not legal advice for individual cases. Legal status: 5 December 2026.</em></p>
     </div>
 
     <div class="grid" data-limit="4">
@@ -537,8 +537,8 @@ h2.h2-small{font:600 1.25rem/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-se
 </main>
 
 <footer>
-  WIEDER ICH is a free, independent digital platform that looks at the psychological, social and economic effects of long-term unemployment, financial scarcity and bureaucratic dependency.<br>
-  Active web instance: <a href="https://wieterich.github.io/" style="color:var(--green)">wieterich.github.io</a> · Independent open-source civic-tech project – no connection to any authority, no tracking, no therapy and no legal advice.<br>
+  WIEDER ICH is a free, independent digital platform that offers support with navigating the psychological, social and economic effects of long-term unemployment, financial scarcity and bureaucratic dependency.<br>
+  Active web instance: <a href="https://wieder-ich.com/" style="color:var(--green)">wieder-ich.com</a> · Independent open-source civic-tech project – no connection to any authority, no tracking, no therapy and no legal advice.<br>
   Contact: <a href="mailto:info@wieder-ich.com" style="color:var(--green)">info@wieder-ich.com</a><br>
   <a href="index.html#impressum" lang="de" hreflang="de" style="color:var(--green)">Impressum</a> · <a href="index.html#datenschutz" lang="de" hreflang="de" style="color:var(--green)">Datenschutzerklärung</a> (German) · <a href="https://github.com/Wieterich/wieterich.github.io" style="color:var(--green)">Source code (MIT licence)</a> · <a href="index.html" lang="de" hreflang="de" style="color:var(--green)">Deutsche Version</a>
 </footer>
@@ -863,7 +863,7 @@ function openModal(essayId) {
   const data = essays[essayId];
   if (!data) return;
   document.getElementById('modal-title').textContent = data.title;
-  document.getElementById('modal-body').innerHTML = data.body + (essayId.indexOf('trap-') === 0 ? '<p class="small" style="margin-top:20px"><em>General information, not legal advice for individual cases. Legal status: 1 July 2026. For your own case, contact an independent social advice service or a lawyer specialising in social law.</em></p>' : '');
+  document.getElementById('modal-body').innerHTML = data.body + (essayId.indexOf('trap-') === 0 ? '<p class="small" style="margin-top:20px"><em>General information, not legal advice for individual cases. Legal status: 5 December 2026. For your own case, contact an independent social advice service or a lawyer specialising in social law.</em></p>' : '');
   document.getElementById('modal-overlay').classList.add('open');
   const cb = document.querySelector('.close-btn'); if (cb) cb.focus();
   document.body.style.overflow = 'hidden';

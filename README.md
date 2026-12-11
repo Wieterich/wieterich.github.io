@@ -2,7 +2,7 @@
 
 > *Du bist mehr als deine Fallakte.* – Was Bürokratie, Knappheit und Verwaltungsdruck mit Menschen machen.
 
-- **Live-Version:** https://wieterich.github.io/
+- **Live-Version:** https://wieder-ich.com/
 - **Architektur:** 100 % clientseitiges, statisches HTML/CSS/JavaScript – kein Backend-Server, keine Datenbank, keine Cookies, kein Tracking, keine Analyse-Tools und keine Verbindung zu Behörden.
 - **Lizenz:** MIT-Lizenz (siehe `LICENSE`)
 
@@ -19,7 +19,7 @@
 
 > *You are more than your case file.* – What bureaucracy, scarcity and administrative pressure do to people.
 
-- **Live version:** https://wieterich.github.io/ (German) · https://wieterich.github.io/en.html (English)
+- **Live version:** https://wieder-ich.com/ (German) · https://wieder-ich.com/en.html (English)
 - **Architecture:** 100% client-side, static HTML/CSS/JavaScript – no backend server, no database, no cookies, no tracking, no analytics tools and no connection to any authority.
 - **Licence:** MIT licence (see `LICENSE`)
 
